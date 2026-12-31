@@ -1,0 +1,211 @@
+<div align="center">
+
+# Nivaran AI — by Syntax Squad
+
+**Multilingual municipal grievance platform for citizens, resolving officers, and department teams.**
+
+File and track civic complaints in **Marathi, Hindi, or English** by web chat, voice call (**Vapi**), Flutter mobile, or **Municipal MCP**. Officers get verified evidence, policy decisions, SLA tracking, and complete AI audit trails.
+
+![HackFusion 4.0](https://img.shields.io/badge/HackFusion-4.0-1f6feb?style=for-the-badge)
+![Team Syntax Squad](https://img.shields.io/badge/Team-Syntax%20Squad-217253?style=for-the-badge)
+![Live on AWS](https://img.shields.io/badge/Status-Live%20on%20AWS-success?style=for-the-badge)
+![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Hindi%20%7C%20Marathi-orange?style=for-the-badge)
+![Commits](https://img.shields.io/badge/Commits-171-6f42c1?style=for-the-badge)
+
+[**Live Citizen Portal**](https://dq8boqvd8dkmu.cloudfront.net/) · [**Officer Console**](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [**Public Workflow Graph**](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [**Public AI Logs**](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [**Backend Health**](https://dq8boqvd8dkmu.cloudfront.net/api/health)
+
+</div>
+
+---
+
+## Live Portals & Demo URLs
+
+### Citizen Portal
+| Page | Purpose | Live Link |
+| :--- | :--- | :--- |
+| **Citizen Landing** | Overview, Nanded civic channels, and quick entry points | [dq8boqvd8dkmu.cloudfront.net](https://dq8boqvd8dkmu.cloudfront.net/) |
+| **Citizen Sign-In** | Sign in or create a citizen account | [/signin](https://dq8boqvd8dkmu.cloudfront.net/signin) |
+| **File a Grievance** | Conversational intake with draft review, location & photos | [/report](https://dq8boqvd8dkmu.cloudfront.net/report) |
+| **Track a Grievance** | Look up live status using a grievance ID | [/track](https://dq8boqvd8dkmu.cloudfront.net/track) |
+| **My Cases & Drafts** | Full case history and saved unfinished reports | [/cases](https://dq8boqvd8dkmu.cloudfront.net/cases) |
+
+### Officer & Admin Console
+| Role / Page | Purpose | Live Link |
+| :--- | :--- | :--- |
+| **Officer Sign-In** | Role-based authentication for officers & admins | [d397u3xd8kh7nq.cloudfront.net/accounts](https://d397u3xd8kh7nq.cloudfront.net/accounts) |
+| **Super Admin Dashboard** | Workload overview, SLA risks, and cross-department metrics | [/dashboard](https://d397u3xd8kh7nq.cloudfront.net/dashboard) |
+| **Addressal Queue** | Incident triage, AI decision review, and case assignment | [/addressal/queue](https://d397u3xd8kh7nq.cloudfront.net/addressal/queue) |
+| **Duty Officer Desk** | Assigned department work orders and completion proof | [/resolver/work-orders](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) |
+| **Hotspots** | Clustered incident hotspots and geographic view | [/addressal/hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) |
+| **Policy Updates** | Versioned policy snapshots (V1–V4) and rules management | [/addressal/policies](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) |
+
+### Public Transparency & System Health
+| Page | Purpose | Live Link |
+| :--- | :--- | :--- |
+| **Public Workflow Graph** | Live telemetry graph of agent & worker stages (no login) | [/public/telemetry](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) |
+| **Public AI Logs** | Audited `AI_SYSTEM` decisions and reasoning logs (no login) | [/public/ai-logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) |
+| **Backend Health** | Live FastAPI health & active release check | [/api/health](https://dq8boqvd8dkmu.cloudfront.net/api/health) |
+
+<details>
+<summary><b>Click to expand copy-ready URLs (plain text)</b></summary>
+
+```text
+Citizen landing       https://dq8boqvd8dkmu.cloudfront.net/
+Citizen sign-in       https://dq8boqvd8dkmu.cloudfront.net/signin
+File a grievance      https://dq8boqvd8dkmu.cloudfront.net/report
+Track a grievance     https://dq8boqvd8dkmu.cloudfront.net/track
+My cases and drafts   https://dq8boqvd8dkmu.cloudfront.net/cases
+
+Officer sign-in       https://d397u3xd8kh7nq.cloudfront.net/accounts
+Super Admin dashboard https://d397u3xd8kh7nq.cloudfront.net/dashboard
+Addressal queue       https://d397u3xd8kh7nq.cloudfront.net/addressal/queue
+Duty Officer desk     https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders
+Hotspots              https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots
+Policy updates        https://d397u3xd8kh7nq.cloudfront.net/addressal/policies
+
+Public workflow graph https://d397u3xd8kh7nq.cloudfront.net/public/telemetry
+Public AI logs        https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs
+Backend health        https://dq8boqvd8dkmu.cloudfront.net/api/health
+```
+
+</details>
+
+> **How draft saving & recovery works:** Unfinished grievance drafts are saved to the citizen's account. Reopening one from **My cases → Unfinished reports** restores collected details (issue summary, location, answers, uploaded photos) and shows what is still missing. Full chat transcripts and unsent typed text stay in the current browser tab's session for ordinary drafts (not across devices), and **confidential drafts** skip browser storage entirely. Once confirmed and submitted, the draft becomes a trackable grievance with a `GRV-YYYY-NNNNNN` ID.
+
+---
+
+## Product Preview
+
+| Citizen Portal | Public HackFusion Evidence Dashboard |
+| :---: | :---: |
+| [![Nivaran citizen portal preview](Syntax_Squad/03_Demo/Screenshots/citizen-portal.jpg)](https://dq8boqvd8dkmu.cloudfront.net/) | [![Nivaran public judge dashboard preview](Syntax_Squad/03_Demo/Screenshots/judge-dashboard.jpg)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) |
+| Multilingual intake by chat or voice, draft review, and live tracking | Live workflow states, verified actions, and five-field AI audit trail |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    Citizen["Citizen<br/>Web · Mobile · Voice (Vapi) · MCP"] --> Intake["1 · Intake Agent<br/>Clarify & confirm draft"]
+    Intake --> Evidence["2 · Enrichment<br/>RAG precedents & incident clustering"]
+    Evidence --> Router["3 · Rules Router<br/>Versioned policy (V1–V4)"]
+    Router -->|"Approved digital action"| AI["4 · AI Resolver<br/>Execute & verify"]
+    Router -->|"Human action required"| Officer["4 · Addressal Officer<br/>Review & authorize"]
+    AI -->|"Unavailable or unverified"| Officer
+    Officer -->|"Work order issued"| Department["Duty Officer / Dept.<br/>Complete & attach proof"]
+    AI -->|"Verified"| Review["Citizen reviews outcome"]
+    Department --> Review
+    Review -->|"Confirm"| Closed["Case closed"]
+    Review -->|"Dispute"| Officer
+
+    classDef agent fill:#e0f3e9,stroke:#217253,color:#15352b
+    classDef decision fill:#faf0d9,stroke:#a87922,color:#3a2c14
+    class Intake,AI agent
+    class Router,Officer decision
+```
+
+---
+
+## Key Features & Roles
+
+| Role | Capabilities |
+| :--- | :--- |
+| **Citizen** | File in **Marathi, Hindi, or English** via web chat, Flutter mobile, **Vapi voice call**, or **Municipal MCP**. Sign in for saved drafts & history, or file anonymously with a private receipt. Confirm or dispute resolutions. |
+| **Addressal Officer** | Review incident queue, inspect AI decisions and RAG evidence, rerun planning, manage hotspots, review versioned policies, and issue formal work orders. |
+| **Duty Officer (Department)** | Receive assigned work orders, update progress, publish/withdraw department notices, and upload completion proof. |
+| **Super Admin** | Cross-department workload analytics, escalation timers, audit logs, and SLA breach monitoring. |
+
+### Highlights
+- **Multi-channel intake:** Web portal (`apps/web`), Flutter app (`apps/mobile`), **Vapi voice adapter** (natural Hindi/Marathi/English confirmation & auto-skip optional photos), **Telegram bot**, and **Municipal MCP** (OAuth bridge for external AI clients).
+- **Grounded AI with human oversight:** LangGraph intake & resolution agents, **pgvector** RAG precedents, semantic incident clustering, versioned policy snapshots (**V1–V4**), and sensitive-case escalation to human officers.
+- **Full transparency & auditability:** Five-field `AI_SYSTEM` audit records (actor, model/executor, confidence, UTC timestamp, decision explanation), **Langfuse** traces, and public no-login telemetry/AI logs.
+- **Production AWS infrastructure:** CloudFront, EC2, RDS PostgreSQL with `pgvector`, Redis, PgBouncer, SQS, S3, Nominatim geocoding, and keyless GitHub Actions SSM CI/CD.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React, TypeScript, Vite, Flutter (Android / iOS / Web), Playwright |
+| **Backend & AI** | FastAPI, Python, LangGraph, Gemini, Deepgram STT, **Vapi** voice AI, **Model Context Protocol (MCP)** |
+| **Data & Search** | PostgreSQL with `pgvector`, Redis, PgBouncer, Nominatim |
+| **Cloud & DevOps** | AWS (EC2, RDS, SQS, S3, CloudFront, SSM, VPC Origins), Docker, Terraform, GitHub Actions |
+| **Observability** | Langfuse traces, live telemetry workflow graph, structured `AI_SYSTEM` audit logs |
+
+---
+
+## HackFusion 4.0 Folder Structure
+
+```text
+Syntax_Squad/
+├── 01_Source_Code/
+│   ├── Frontend/               # Citizen web, Officer/Admin console, Flutter mobile, Android shells
+│   ├── Backend/
+│   │   ├── services/           # FastAPI API, intake/enrichment/routing/planner/judge/resolution/SLA/outbox workers, Vapi & Telegram adapters
+│   │   ├── municipal-grievance-mcp/  # Citizen-facing MCP server & OAuth bridge
+│   │   └── agents/             # Shared agent workflows
+│   ├── Database/               # DB migrations, pgvector schemas, seed data, contracts, policy catalog
+│   └── Other_Files/            # Terraform/Docker infra, scripts, CI workflows, .env.example
+├── 02_Documentation/
+│   ├── README.md               # Copy of this submission README
+│   ├── COMMIT_HISTORY.md       # Complete chronological log of all 171 commits
+│   ├── ORIGINAL_MAIN_README.md # Original development repository README
+│   └── docs/                   # Architecture, workflow, API, security & AWS docs
+├── 03_Demo/
+│   └── Screenshots/            # Citizen portal & judge dashboard previews
+├── 04_Test_Cases/
+│   └── Sample_Test_Data/       # Ready for test case PDF & sample datasets
+├── 05_Presentation/            # Ready for Project_Presentation.pptx
+└── 06_Setup_Instructions/
+    ├── Installation_Guide.md
+    ├── Requirements.txt
+    └── Environment_Configuration.md
+```
+
+---
+
+## Project Evolution (171 Commits · Dec 23 – Dec 31, 2026)
+
+Source repository: [`chaitanykakde/Nivaran-AI`](https://github.com/chaitanykakde/Nivaran-AI) (`main` HEAD `8b7330a`, **171 commits** across 9 days). See the full line-by-line log in [`COMMIT_HISTORY.md`](Syntax_Squad/02_Documentation/COMMIT_HISTORY.md).
+
+| Contributor | Commits | Primary Areas |
+| :--- | ---: | :--- |
+| **vishal-bhutekar21** | 102 | Backend APIs, LangGraph intake, SQS workers, RAG, EC2/SSM CI/CD, Vapi voice adapter, citizen landing rebuild |
+| **Chaitany Kakde** | 55 | Monorepo scaffold, RDS/seed data, policy engine (V1–V4), officer workflows, telemetry costing, draft recovery, notice audits |
+| **Karan Bankar** | 14 | Flutter mobile app scaffold and client integration |
+
+| Date | Key Milestones |
+| :--- | :--- |
+| **Dec 23** | Monorepo scaffold, AWS bootstrap, Flutter mobile scaffold, contracts/schema, live LangGraph intake agent, SQS workers, RDS Postgres |
+| **Dec 24** | EC2 Docker + Terraform + keyless GitHub Actions SSM CI/CD, RAG embedding backfill, API integration guide, CORS |
+| **Dec 25** | WhatsApp webhook service, CloudFront routes, full enrichment/routing/officer runtime, redesigned citizen & officer portals |
+| **Dec 26** | Sensitive-case intake hardening, grievance resolution layer, citizen auth, S3 lifecycle automation |
+| **Dec 27** | Nanded citizen landing page, draft editing UX, Phase 2 feature merge, visual README |
+| **Dec 28** | Website voice replies & photo action fixes, officer portal and department notice workflow |
+| **Dec 29** | **Vapi voice adapter** (CloudFront private origin, `webCall` + inbound phone, natural Hindi/Marathi/English confirmation, auto-skip optional photos), planner reliability |
+| **Dec 30** | Version-aware policy snapshots (**V1–V4**), shared evaluator, escalation timers, durable recovery, telemetry graph & costing redesign, landing page rebuild |
+| **Dec 31** | Citizen draft reminders & reconnect recovery (`feadce3`), department notice publishing/withdrawal, audited Electricity notices, Addressal planning retry, portal pagination |
+
+---
+
+## Quick Start
+
+Full step-by-step instructions are in [`Installation_Guide.md`](Syntax_Squad/06_Setup_Instructions/Installation_Guide.md) and [`Environment_Configuration.md`](Syntax_Squad/06_Setup_Instructions/Environment_Configuration.md).
+
+```bash
+# Citizen Web Portal
+cd Syntax_Squad/01_Source_Code/Frontend/web
+npm ci && VITE_API_BASE=http://localhost:8000 npm run dev
+
+# Officer & Admin Console
+cd Syntax_Squad/01_Source_Code/Frontend/admin
+npm ci && VITE_API_BASE=http://localhost:8000 npm run dev
+
+# Flutter Mobile App
+cd Syntax_Squad/01_Source_Code/Frontend/mobile
+flutter pub get && flutter run -d chrome --dart-define=NIVARAN_API_BASE=http://localhost:8000
+```
+
+> **Note:** External integrations (Gemini, Deepgram, Vapi, Langfuse, email/SMS, AWS SQS/S3) require their respective API keys/credentials in `.env` — never committed to GitHub.

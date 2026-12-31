@@ -1,0 +1,11 @@
+# Core Python dependencies across Nivaran AI services.
+# Each service also ships its own requirements.txt under 01_Source_Code/Backend/.
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+psycopg[binary]
+sqlalchemy
+langgraph
+python-dotenv
+pytest

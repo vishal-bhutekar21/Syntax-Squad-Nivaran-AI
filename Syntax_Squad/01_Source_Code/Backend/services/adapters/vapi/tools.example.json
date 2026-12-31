@@ -1,0 +1,330 @@
+[
+  {
+    "type": "function",
+    "async": false,
+    "function": {
+      "name": "nivaran_start",
+      "description": "Open exactly one anonymous civic draft as soon as the caller describes a new issue. Include every issue/location detail already spoken in text; language_code is en, hi or mr. Wait for the result, then ask the first unanswered question. Never send contact details or a draft ID. Do not call again for the same complaint.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "language_code": {
+            "type": "string"
+          },
+          "privacy_requested": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      }
+    },
+    "server": {
+      "url": "https://YOUR_ADAPTER_HOST/webhooks/vapi",
+      "credentialId": "YOUR_CUSTOM_CREDENTIAL_ID",
+      "timeoutSeconds": 55,
+      "backoffPlan": {
+        "type": "exponential",
+        "maxRetries": 2,
+        "baseDelaySeconds": 1,
+        "excludedStatusCodes": [
+          400,
+          401,
+          403,
+          404,
+          413,
+          415
+        ]
+      }
+    },
+    "messages": [
+      {
+        "type": "request-start",
+        "blocking": false,
+        "contents": [
+          {
+            "type": "text",
+            "language": "en",
+            "text": "I'll help you report this."
+          },
+          {
+            "type": "text",
+            "language": "hi",
+            "text": "जी, आपकी शिकायत लिख लेता हूँ।"
+          },
+          {
+            "type": "text",
+            "language": "mr",
+            "text": "हो, तुमची तक्रार लिहून घेतो."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "async": false,
+    "function": {
+      "name": "nivaran_reply",
+      "description": "Save EVERY substantive follow-up answer to the current call's draft before asking the next question. Put all newly spoken issue/location details in text. Wait for the result and ask one remaining question. Do not call for greetings, repeat requests, corrections to a ready draft, or submission consent. Does not submit a grievance.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      }
+    },
+    "server": {
+      "url": "https://YOUR_ADAPTER_HOST/webhooks/vapi",
+      "credentialId": "YOUR_CUSTOM_CREDENTIAL_ID",
+      "timeoutSeconds": 55,
+      "backoffPlan": {
+        "type": "exponential",
+        "maxRetries": 2,
+        "baseDelaySeconds": 1,
+        "excludedStatusCodes": [
+          400,
+          401,
+          403,
+          404,
+          413,
+          415
+        ]
+      }
+    },
+    "messages": [
+      {
+        "type": "request-start",
+        "blocking": false,
+        "contents": [
+          {
+            "type": "text",
+            "language": "en",
+            "text": "Got it."
+          },
+          {
+            "type": "text",
+            "language": "hi",
+            "text": "जी।"
+          },
+          {
+            "type": "text",
+            "language": "mr",
+            "text": "ठीक आहे."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "async": false,
+    "function": {
+      "name": "nivaran_edit",
+      "description": "Save only the caller's explicit corrections to existing draft fields. Omit unchanged fields. Invalidates previous review/confirmation; review again after success. Never invent category or urgency values.",
+      "parameters": {
+        "additionalProperties": false,
+        "description": "Citizen edits to the draft card before confirming.",
+        "properties": {
+          "category_id": {
+            "type": "string"
+          },
+          "broad_location_locality": {
+            "type": "string"
+          },
+          "broad_location_taluka": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "nearby_landmark": {
+            "type": "string"
+          },
+          "confirm_suggested_location": {
+            "type": "boolean"
+          },
+          "urgency": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ],
+            "type": "string"
+          },
+          "privacy_requested": {
+            "type": "boolean"
+          },
+          "scrubbed_summary": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": []
+      }
+    },
+    "server": {
+      "url": "https://YOUR_ADAPTER_HOST/webhooks/vapi",
+      "credentialId": "YOUR_CUSTOM_CREDENTIAL_ID",
+      "timeoutSeconds": 55,
+      "backoffPlan": {
+        "type": "exponential",
+        "maxRetries": 2,
+        "baseDelaySeconds": 1,
+        "excludedStatusCodes": [
+          400,
+          401,
+          403,
+          404,
+          413,
+          415
+        ]
+      }
+    },
+    "messages": [
+      {
+        "type": "request-start",
+        "blocking": false,
+        "contents": [
+          {
+            "type": "text",
+            "language": "en",
+            "text": "I'll update that detail."
+          },
+          {
+            "type": "text",
+            "language": "hi",
+            "text": "ठीक है, ये जानकारी बदल देता हूँ।"
+          },
+          {
+            "type": "text",
+            "language": "mr",
+            "text": "ठीक आहे, ही माहिती बदलतो."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "async": false,
+    "function": {
+      "name": "nivaran_review",
+      "description": "Get the ready draft to read aloud warmly, then ask the caller to confirm with Yes, Haan (हाँ), or Ho (हो). Does not submit.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object",
+        "required": []
+      }
+    },
+    "server": {
+      "url": "https://YOUR_ADAPTER_HOST/webhooks/vapi",
+      "credentialId": "YOUR_CUSTOM_CREDENTIAL_ID",
+      "timeoutSeconds": 55,
+      "backoffPlan": {
+        "type": "exponential",
+        "maxRetries": 2,
+        "baseDelaySeconds": 1,
+        "excludedStatusCodes": [
+          400,
+          401,
+          403,
+          404,
+          413,
+          415
+        ]
+      }
+    },
+    "messages": [
+      {
+        "type": "request-start",
+        "blocking": false,
+        "contents": [
+          {
+            "type": "text",
+            "language": "en",
+            "text": "Let me read that back."
+          },
+          {
+            "type": "text",
+            "language": "hi",
+            "text": "एक बार जानकारी दोहरा देता हूँ।"
+          },
+          {
+            "type": "text",
+            "language": "mr",
+            "text": "एकदा माहिती पुन्हा सांगतो."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "async": false,
+    "function": {
+      "name": "nivaran_confirm",
+      "description": "Submit only after a separate review and a fresh caller confirmation (Yes / हाँ / हो or full phrase) verified from the final transcript. No Boolean or tokens accepted.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object",
+        "required": []
+      }
+    },
+    "server": {
+      "url": "https://YOUR_ADAPTER_HOST/webhooks/vapi",
+      "credentialId": "YOUR_CUSTOM_CREDENTIAL_ID",
+      "timeoutSeconds": 55,
+      "backoffPlan": {
+        "type": "exponential",
+        "maxRetries": 2,
+        "baseDelaySeconds": 1,
+        "excludedStatusCodes": [
+          400,
+          401,
+          403,
+          404,
+          413,
+          415
+        ]
+      }
+    },
+    "messages": [
+      {
+        "type": "request-start",
+        "blocking": false,
+        "contents": [
+          {
+            "type": "text",
+            "language": "en",
+            "text": "I'll submit it now."
+          },
+          {
+            "type": "text",
+            "language": "hi",
+            "text": "ठीक है, शिकायत दर्ज करता हूँ।"
+          },
+          {
+            "type": "text",
+            "language": "mr",
+            "text": "ठीक आहे, तक्रार नोंदवतो."
+          }
+        ]
+      }
+    ]
+  }
+]
