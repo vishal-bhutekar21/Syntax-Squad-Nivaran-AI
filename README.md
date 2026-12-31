@@ -34,6 +34,35 @@ Nivaran AI is built as a **true multi-platform, multi-channel civic platform** �
 
 > **Frontend summary:** **Flutter** powers the **iOS & Android** mobile apps (`mobile/`), while **React (TypeScript + Vite)** powers the **website & desktop** citizen portal (`web/`) and officer/admin consoles (`admin/`).
 
+### Omnichannel Input Flow (One Unified Backend)
+
+```mermaid
+flowchart LR
+    subgraph CH["All Citizen Input Channels"]
+        direction TB
+        Web["React Web & Desktop<br/>(Chat · Voice · Photos · Offline Queue)"]
+        Mob["Flutter Mobile App<br/>(iOS & Android)"]
+        Vapi["Vapi AI Voice Call<br/>(Phone +1 346-287-7135 · Web Call)"]
+        TG["Telegram Bot<br/>(Chat Intake & Confirm)"]
+        EM["Email Agent<br/>(Email Intake & Alerts)"]
+        MCP["Municipal MCP (OAuth PKCE)<br/>Claude · ChatGPT · Gemini"]
+    end
+
+    API["FastAPI Unified Intake API<br/>(Strict Schemas · PII Scrubber · RBAC)"]
+    AGENT["LangGraph Intake Agent<br/>(MR / HI / EN · Draft + Confirm Gate)"]
+    PIPE["Multi-Agent Pipeline<br/>(RAG · Clustering · Policy V1–V4 · Tasks · Proof · SLA)"]
+    DB[("PostgreSQL + pgvector<br/>Single GRV-YYYY-NNNNNN ID")]
+
+    Web & Mob & Vapi & TG & EM & MCP --> API --> AGENT --> PIPE --> DB
+
+    classDef ch fill:#082436,stroke:#38bdf8,color:#f8fafc
+    classDef core fill:#06281e,stroke:#10b981,color:#f8fafc
+    classDef store fill:#1e1633,stroke:#a78bfa,color:#f8fafc
+    class Web,Mob,Vapi,TG,EM,MCP ch
+    class API,AGENT,PIPE core
+    class DB store
+```
+
 ---
 
 ## Live Portals & Demo URLs
