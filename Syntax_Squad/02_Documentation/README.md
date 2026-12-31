@@ -263,7 +263,7 @@ Every automated decision records the required five-field audit payload (viewable
 
 ---
 
-## HackFusion 4.0 Folder Structure
+## Syntax Squad Project Structure
 
 ```text
 Syntax_Squad/
