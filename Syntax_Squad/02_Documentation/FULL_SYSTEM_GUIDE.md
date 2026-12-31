@@ -5,8 +5,12 @@
 
 ---
 
-## 1. System Architecture Diagram
+## 1. System Architecture Diagrams
 
+### Real Production System Architecture (Reference Diagram)
+![Nivaran AI Real System Architecture](Real_System_Architecture.png)
+
+### High-Level Layer Overview
 ![Nivaran AI System Architecture](Architecture_Diagram.png)
 
 ## 2. Omnichannel Input Flow (Every Way a Citizen Can File)

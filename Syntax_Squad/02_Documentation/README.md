@@ -175,6 +175,10 @@ Full technical breakdown (exact files, SQL migrations, tests, security, costing 
 
 ## System Architecture
 
+### Real Production System Architecture (Reference Diagram)
+[![Nivaran AI Real System Architecture](Syntax_Squad/02_Documentation/Real_System_Architecture.png)](Syntax_Squad/02_Documentation/Real_System_Architecture.png)
+
+### High-Level Layer Architecture
 [![Nivaran AI System Architecture Diagram](Syntax_Squad/02_Documentation/Architecture_Diagram.png)](Syntax_Squad/02_Documentation/Architecture_Diagram.png)
 
 ```mermaid
