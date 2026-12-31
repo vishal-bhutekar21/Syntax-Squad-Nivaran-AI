@@ -171,6 +171,23 @@ Full technical breakdown (exact files, SQL migrations, tests, security, costing 
 | [![Track a grievance](Syntax_Squad/03_Demo/Screenshots/annotated/03_citizen_track.png)](https://dq8boqvd8dkmu.cloudfront.net/track) | [![Live case replay GRV-2026-000132](Syntax_Squad/03_Demo/Screenshots/annotated/06_public_telemetry_GRV_132.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) |
 | Unique `GRV-` tracking ID lookup — zero silent drops | End-to-end replay across workflow nodes & planning retry |
 
+### Admin Console — Authenticated Views (Batch 1: 08–12)
+
+| Citizen Account Portal | Citizen Before/After Impact |
+| :---: | :---: |
+| [![Citizen account & cases](Syntax_Squad/03_Demo/Screenshots/08_citizen_account_cases.png)](https://dq8boqvd8dkmu.cloudfront.net/signin) | [![Before/After slider & channels](Syntax_Squad/03_Demo/Screenshots/09_citizen_before_after_channels.png)](https://dq8boqvd8dkmu.cloudfront.net/) |
+| Sign-in / create account with anonymous filing bypass | Before/After water-supply slider · "Ways to use Nivaran" |
+
+| Super-Admin Dashboard | System Telemetry & AI Cost |
+| :---: | :---: |
+| [![Super-Admin dashboard](Syntax_Squad/03_Demo/Screenshots/10_admin_dashboard.png)](https://d397u3xd8kh7nq.cloudfront.net/dashboard) | [![AI cost & token usage](Syntax_Squad/03_Demo/Screenshots/11_admin_system_telemetry_cost.png)](https://d397u3xd8kh7nq.cloudfront.net/system-telemetry) |
+| 120 grievances · 96 incidents · 32 SLA breaches | ₹6.07 AI spend · 349 calls · 1.2 M tokens |
+
+| Human Action Queue |
+| :---: |
+| [![Addressal queue](Syntax_Squad/03_Demo/Screenshots/12_addressal_queue.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/queue) |
+| 61 active · 5 pending · 64 SLA at risk · 3 d overdue |
+
 ---
 
 ## System Architecture
