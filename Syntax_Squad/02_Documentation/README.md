@@ -92,12 +92,49 @@ Backend health        https://dq8boqvd8dkmu.cloudfront.net/api/health
 
 ---
 
+## Deep-Dive Analysis & HackFusion 4.0 Extensions
+
+Full technical breakdown (exact files, SQL migrations, tests, security, costing engine, scaling architecture, and mock dataset alignment): **[`EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md`](Syntax_Squad/02_Documentation/EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md)**
+
+### All 6 Core Agentic Capabilities
+| # | Capability | Implementation |
+| --- | :--- | :--- |
+| **01** | **Conversational Intake (Voice + Text, MR/HI/EN)** | LangGraph intake extracts category, summary, taluka, landmark & urgency with confirmation gate across Web, Flutter (iOS/Android), Vapi voice, Telegram & MCP |
+| **02** | **Safety & Policy Enforcement** | `grievance_category_master` enforced as strict source of truth; confidence threshold gating; **sensitive cases never auto-closed** |
+| **03** | **Case Memory (RAG)** | `gemini-embedding-001` vectors in **PostgreSQL + `pgvector`** retrieve top-k historical precedents as supporting evidence |
+| **04** | **Duplicate Detection & Grouping** | Semantic + geo + time-window clustering groups related reports into one incident while keeping every citizen's `GRV-` ID & updates |
+| **05** | **Predictive Intelligence (SLA)** | SLA watchdog flags at-risk/recurring cases before deadline breach using historical resolution durations |
+| **06** | **Real-World Action (Tool Use)** | Executes DB state updates, department assignments, outbox events, notifications, and verified synthetic digital actions |
+
+### All 7 Mandatory Extensions
+| # | Extension | How Syntax Squad Solved It |
+| --- | :--- | :--- |
+| **01** | **Live Policy & Schema Changes (V1–V4)** | Atomic PostgreSQL policy snapshots activate **without restarts**. Open cases keep their ID/history, count shortened deadlines from original submission, and ask only newly required fields (**24,000 policy comparisons passed**). |
+| **02** | **Adversarial Inputs & Prompt Injection** | Complaint text & RAG records are treated strictly as untrusted data; strict Pydantic schemas (`extra="forbid"`), server-side RBAC, PII scrubbing, and Vapi/MCP token isolation block unauthorized actions while keeping the genuine complaint. |
+| **03** | **Department Dependencies & Hand-Off Loops** | Linked tasks per incident run in parallel (e.g., Water & Electricity) or wait on prerequisites (Road waits for pipe fix). Unchanged `A → B → A` transfer loops halt automatically and alert senior/Addressal officers. |
+| **04** | **Field Verification & Anti-Spoofing** | Before/after photo verification with SHA-256 & normalized pixel hashes flags reused/cropped copies. Missing timestamps or blurriness request more evidence rather than accusing fraud; human reviewers make the final call. |
+| **05** | **Silent Citizens & Poor Connectivity** | Saved account drafts restore collected fields & photos; `submissionQueue.ts` queues offline submissions for idempotent single-ID retry; in-app reminders flag urgent silent cases. **Silence never closes a case.** |
+| **06** | **Recurring Hotspots & Root Causes** | Separates simultaneous duplicates from distinct recurring incidents months apart, citing older `GRV-` IDs, dates & locations with qualified preventive inspection suggestions (`/addressal/hotspots`). |
+| **07** | **Reopening & Escalating Missed Deadlines** | Citizen disputes reopen the exact same `GRV-` ID. Deduplicated ownership ladder (`DUTY → SUPERVISOR → SENIOR → INTERVENTION_REQUIRED`) notifies new owners with zero PII; **84 responsibility mappings** across **28 departments**. |
+
+### Costing, Observability & Extra Features
+- **Real-Time Costing Engine (`usage_pricing.py`):** Append-only `ai_usage_events` priced in USD & INR (Fed H.10 reference rate `1 USD = ₹92.84`) covering DeepSeek tokens, Gemini embeddings (`$0` on cache hit), Deepgram Nova-3 STT, and Flux TTS.
+- **Public No-Login Observability:** [10-node live workflow graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Case replay `GRV-2026-000132`](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) · [Public AI logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · `AI_SYSTEM` 5-field audit schema + Langfuse traces.
+- **Extras Beyond the Problem Statement:** Native **Flutter (iOS & Android)** app · **Vapi AI phone/web voice agent** (`v3`, natural Hindi/Marathi/English confirmation & auto-skipped optional photos) · **Municipal MCP OAuth server** · **Telegram bot** · **Official department notices & audited Electricity outage lookup** · **Zero-downtime policy upload/preview UI**.
+
+---
+
 ## Product Preview
 
 | Citizen Portal | Public HackFusion Evidence Dashboard |
 | :---: | :---: |
-| [![Nivaran citizen portal preview](Syntax_Squad/03_Demo/Screenshots/citizen-portal.jpg)](https://dq8boqvd8dkmu.cloudfront.net/) | [![Nivaran public judge dashboard preview](Syntax_Squad/03_Demo/Screenshots/judge-dashboard.jpg)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) |
-| Multilingual intake by chat or voice, draft review, and live tracking | Live workflow states, verified actions, and five-field AI audit trail |
+| [![Nivaran citizen portal preview](Syntax_Squad/03_Demo/Screenshots/01_citizen_landing.png)](https://dq8boqvd8dkmu.cloudfront.net/) | [![Nivaran live workflow telemetry](Syntax_Squad/03_Demo/Screenshots/05_public_workflow_telemetry.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) |
+| Live Nanded landing page & multilingual intake | 10-node interactive live workflow graph |
+
+| File a Grievance | Public AI Logs |
+| :---: | :---: |
+| [![File a grievance](Syntax_Squad/03_Demo/Screenshots/02_citizen_report.png)](https://dq8boqvd8dkmu.cloudfront.net/report) | [![Public AI logs](Syntax_Squad/03_Demo/Screenshots/07_public_ai_logs.png)](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) |
+| Conversational intake with draft review & offline recovery | Audited `AI_SYSTEM` decisions & reasoning logs |
 
 ---
 
