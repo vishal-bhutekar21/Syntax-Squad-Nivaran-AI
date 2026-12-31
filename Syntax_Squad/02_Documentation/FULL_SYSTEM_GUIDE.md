@@ -53,28 +53,31 @@ flowchart LR
 
 ---
 
-## 4. Visual Screenshot Walkthrough
+## 4. Visual Screenshot Walkthrough (Annotated)
+
+### Omnichannel Input Flow
+![Omnichannel Input Flow](../03_Demo/Screenshots/annotated/00_omnichannel_input_flow.png)
 
 ### Citizen Landing Page (Multilingual Entry & Nanded Focus)
-![Citizen Landing](../03_Demo/Screenshots/01_citizen_landing.png)
+![Citizen Landing](../03_Demo/Screenshots/annotated/01_citizen_landing.png)
 
 ### Conversational Grievance Intake (`/report`)
-![File a Grievance](../03_Demo/Screenshots/02_citizen_report.png)
+![File a Grievance](../03_Demo/Screenshots/annotated/02_citizen_report.png)
 
 ### Citizen Grievance Tracking (`/track`) — Zero Silent Drops
-![Track a Grievance](../03_Demo/Screenshots/03_citizen_track.png)
+![Track a Grievance](../03_Demo/Screenshots/annotated/03_citizen_track.png)
 
 ### Officer & Admin Role-Based Sign-In (`/accounts`)
 ![Officer Sign-In](../03_Demo/Screenshots/04_officer_signin.png)
 
 ### Public 10-Node Live Workflow Telemetry Graph (`/public/telemetry`)
-![Public Workflow Telemetry](../03_Demo/Screenshots/05_public_workflow_telemetry.png)
+![Public Workflow Telemetry](../03_Demo/Screenshots/annotated/05_public_workflow_telemetry.png)
 
 ### Live Case Replay (`GRV-2026-000132`) — Planning Retry & Work Order
-![Live Case Replay GRV-2026-000132](../03_Demo/Screenshots/06_public_telemetry_GRV_132.png)
+![Live Case Replay GRV-2026-000132](../03_Demo/Screenshots/annotated/06_public_telemetry_GRV_132.png)
 
 ### Public `AI_SYSTEM` Audit Logs (`/public/ai-logs`)
-![Public AI Logs](../03_Demo/Screenshots/07_public_ai_logs.png)
+![Public AI Logs](../03_Demo/Screenshots/annotated/07_public_ai_logs.png)
 
 ---
 

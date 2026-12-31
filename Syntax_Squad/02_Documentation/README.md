@@ -62,6 +62,8 @@ flowchart LR
     class DB store
 ```
 
+![Omnichannel Input Flow Hero Graphic](Syntax_Squad/03_Demo/Screenshots/annotated/00_omnichannel_input_flow.png)
+
 ---
 
 ## Live Portals & Demo URLs
@@ -152,21 +154,21 @@ Full technical breakdown (exact files, SQL migrations, tests, security, costing 
 
 ---
 
-## Product Preview
+## Product Preview (Annotated Showcase)
 
 | Citizen Portal | Public HackFusion Evidence Dashboard |
 | :---: | :---: |
-| [![Nivaran citizen portal preview](Syntax_Squad/03_Demo/Screenshots/01_citizen_landing.png)](https://dq8boqvd8dkmu.cloudfront.net/) | [![Nivaran live workflow telemetry](Syntax_Squad/03_Demo/Screenshots/05_public_workflow_telemetry.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) |
+| [![Nivaran citizen portal preview](Syntax_Squad/03_Demo/Screenshots/annotated/01_citizen_landing.png)](https://dq8boqvd8dkmu.cloudfront.net/) | [![Nivaran live workflow telemetry](Syntax_Squad/03_Demo/Screenshots/annotated/05_public_workflow_telemetry.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) |
 | Live Nanded landing page & multilingual intake | 10-node interactive live workflow graph |
 
 | File a Grievance | Public AI Logs |
 | :---: | :---: |
-| [![File a grievance](Syntax_Squad/03_Demo/Screenshots/02_citizen_report.png)](https://dq8boqvd8dkmu.cloudfront.net/report) | [![Public AI logs](Syntax_Squad/03_Demo/Screenshots/07_public_ai_logs.png)](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) |
+| [![File a grievance](Syntax_Squad/03_Demo/Screenshots/annotated/02_citizen_report.png)](https://dq8boqvd8dkmu.cloudfront.net/report) | [![Public AI logs](Syntax_Squad/03_Demo/Screenshots/annotated/07_public_ai_logs.png)](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) |
 | Conversational intake with draft review & offline recovery | Audited `AI_SYSTEM` decisions & reasoning logs |
 
 | Track a Grievance | Live Case Replay (`GRV-2026-000132`) |
 | :---: | :---: |
-| [![Track a grievance](Syntax_Squad/03_Demo/Screenshots/03_citizen_track.png)](https://dq8boqvd8dkmu.cloudfront.net/track) | [![Live case replay GRV-2026-000132](Syntax_Squad/03_Demo/Screenshots/06_public_telemetry_GRV_132.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) |
+| [![Track a grievance](Syntax_Squad/03_Demo/Screenshots/annotated/03_citizen_track.png)](https://dq8boqvd8dkmu.cloudfront.net/track) | [![Live case replay GRV-2026-000132](Syntax_Squad/03_Demo/Screenshots/annotated/06_public_telemetry_GRV_132.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) |
 | Unique `GRV-` tracking ID lookup — zero silent drops | End-to-end replay across workflow nodes & planning retry |
 
 ---
