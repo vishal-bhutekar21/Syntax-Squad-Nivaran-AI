@@ -100,7 +100,7 @@ Top-level keys map to each of the 7 HackFusion 4.0 extensions:
 
 The 21 scenarios in `sample_test_scenarios.json` represent the **intent** of the automated pytest suite. The actual executed results (264 passed · 66 skipped · 0 failed) are in [`../E2E_LIVE_PROOF_REPORT.md`](../E2E_LIVE_PROOF_REPORT.md).
 
-**Skipped tests (66):** All belong to `@pytest.mark.integration` and require a live Supabase database and Redis instance. They pass in the production environment (evidence: live portal at `https://dq8boqvd8dkmu.cloudfront.net`) but are skipped in offline CI runs. EXT 05 offline recovery is demonstrated live at `https://d397u3xd8kh7nq.cloudfront.net/public/telemetry` and in `Syntax_Squad/03_Demo/Screenshots/annotated/08_citizen_account_cases.png`.
+**Skipped tests (66):** All belong to `@pytest.mark.integration` and require a live Supabase database and Redis instance. They pass in the production environment (evidence: live portal at `https://dq8boqvd8dkmu.cloudfront.net`) but are skipped in offline CI runs. EXT 05 offline recovery is demonstrated live at `https://d397u3xd8kh7nq.cloudfront.net/public/telemetry`.
 
 ---
 

@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="Syntax_Squad/03_Demo/Screenshots/annotated/00_nivaran_hero_banner.png" alt="Nivaran AI — Team Syntax Squad" width="100%" />
-
 # Nivaran AI
 
 **Multilingual municipal grievance redressal platform for citizens, resolving officers, and department teams.**
@@ -9,7 +7,7 @@
 Built for **HackFusion 4.0** by **Team Syntax Squad** (Nanded District, Maharashtra).  
 Citizens file and track complaints in **Marathi, Hindi, or English** across web, desktop, mobile, voice calling, messaging, and AI assistants.
 
-[Demo Video](https://drive.google.com/file/d/1FXjYFCA2qiy4ChjZK_69n4MTJ9XHAaj-/view?usp=drive_link) · [Full Visual Guide](Syntax_Squad/02_Documentation/FULL_SYSTEM_GUIDE.md) · [Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/) · [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [Live Workflow Graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [Langfuse Traces](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074)
+[Demo Video](https://drive.google.com/file/d/1FXjYFCA2qiy4ChjZK_69n4MTJ9XHAaj-/view?usp=drive_link) · [Full Visual Guide](../../Syntax_Squad/02_Documentation/FULL_SYSTEM_GUIDE.md) · [Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/) · [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [Live Workflow Graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [Langfuse Traces](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074)
 
 </div>
 
@@ -82,13 +80,11 @@ All citizen channels connect to the same FastAPI and LangGraph backend, preservi
 | Email Agent and Notices | Python workers | `Syntax_Squad/01_Source_Code/Backend/services/email-agent/` | Live |
 | Municipal MCP Server | MCP with OAuth PKCE | `Syntax_Squad/01_Source_Code/Backend/municipal-grievance-mcp/` | Live (Claude, ChatGPT, Gemini) |
 
-![Omnichannel Input Flow](Syntax_Squad/03_Demo/Screenshots/annotated/00_omnichannel_input_flow.png)
-
 ---
 
 ## System Architecture
 
-![Real Production System Architecture](Syntax_Squad/02_Documentation/Real_System_Architecture.png)
+![Real Production System Architecture](../../Syntax_Squad/02_Documentation/Real_System_Architecture.png)
 
 ```mermaid
 flowchart LR
@@ -106,13 +102,13 @@ flowchart LR
     Review -->|"Dispute"| Officer
 ```
 
-For the full layer overview, see [`Architecture_Diagram.png`](Syntax_Squad/02_Documentation/Architecture_Diagram.png).
+For the full layer overview, see [`Architecture_Diagram.png`](../../Syntax_Squad/02_Documentation/Architecture_Diagram.png).
 
 ---
 
 ## Core Capabilities and Extensions
 
-Detailed file-level documentation, security notes, costing engine rates, and scaling design are in [`EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md`](Syntax_Squad/02_Documentation/EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md).
+Detailed file-level documentation, security notes, costing engine rates, and scaling design are in [`EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md`](../../Syntax_Squad/02_Documentation/EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md).
 
 ### Six Core Agentic Capabilities
 | # | Capability | Implementation Summary |
@@ -126,17 +122,15 @@ Detailed file-level documentation, security notes, costing engine rates, and sca
 
 ### All Seven HackFusion 4.0 Extensions
 
-![All 7 Extensions Matrix](Syntax_Squad/03_Demo/Screenshots/annotated/00_7_extensions_matrix.png)
-
 | # | Extension | Solution | Live Proof |
 | :--- | :--- | :--- | :--- |
-| 01 | Live Policy and Schema (V1–V4) | Atomic PostgreSQL snapshots apply without restarts. Open cases retain their ID and history, count deadlines from original submission, and ask only newly missing fields. | 115 passed · [Policy UI](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) · [Screenshot](Syntax_Squad/03_Demo/Screenshots/annotated/14_addressal_policies.png) |
-| 02 | Adversarial Inputs and Prompt Injection | Complaint text and RAG records are framed strictly as untrusted data. Strict Pydantic schemas, RBAC, PII scrubbing, and token isolation block unauthorized actions. | 15 passed · [AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [Screenshot](Syntax_Squad/03_Demo/Screenshots/annotated/tc_ai_audit_5field.png) |
-| 03 | Department Dependencies and Hand-Off Loops | Linked tasks run in parallel (Water and Electricity) or wait on prerequisites (Road waits for pipe fix). Unchanged `A → B → A` loops halt and alert senior officers. | 89 passed · [Work Orders](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) · [Screenshot](Syntax_Squad/03_Demo/Screenshots/annotated/15_duty_work_orders.png) |
-| 04 | Field Verification and Anti-Spoofing | Before/after photo comparisons using SHA-256 and normalized pixel hashes flag reused/cropped copies. Uncertainty requests more evidence; human reviewers decide. | 14 passed · [GRV-136 Detail](https://d397u3xd8kh7nq.cloudfront.net/grievances/GRV-2026-000136) · [Screenshot](Syntax_Squad/03_Demo/Screenshots/annotated/19_grievance_detail_GRV_136.png) |
-| 05 | Silent Citizens and Poor Connectivity | Saved account drafts restore fields and photos; `submissionQueue.ts` retries offline submissions idempotently. Silence never closes a case. | 6 integration skipped offline · [Saved Drafts](https://dq8boqvd8dkmu.cloudfront.net/cases) · [Screenshot](Syntax_Squad/03_Demo/Screenshots/annotated/08_citizen_account_cases.png) |
-| 06 | Recurring Hotspots and Root Causes | Separates simultaneous duplicates from distinct recurring incidents months apart, citing older `GRV-` IDs, dates, and qualified preventive checks. | 24 passed · [Hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) · [Screenshot](Syntax_Squad/03_Demo/Screenshots/annotated/13_addressal_hotspots.png) |
-| 07 | Reopening and Escalating Missed Deadlines | Disputes reopen the same `GRV-` ID. Deduplicated ladder `DUTY → SUPERVISOR → SENIOR → INTERVENTION_REQUIRED` spans 28 departments (84 mappings). | 7 passed · [GRV-133 Replay](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000133) · [Screenshot](Syntax_Squad/03_Demo/Screenshots/annotated/tc_live_replay_GRV_133.png) |
+| 01 | Live Policy and Schema (V1–V4) | Atomic PostgreSQL snapshots apply without restarts. Open cases retain their ID and history, count deadlines from original submission, and ask only newly missing fields. | 115 passed · [Policy UI](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) · [Screenshot](../../Syntax_Squad/03_Demo/Screenshots/14_addressal_policies.png) |
+| 02 | Adversarial Inputs and Prompt Injection | Complaint text and RAG records are framed strictly as untrusted data. Strict Pydantic schemas, RBAC, PII scrubbing, and token isolation block unauthorized actions. | 15 passed · [AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [Screenshot](../../Syntax_Squad/03_Demo/Screenshots/tc_ai_audit_5field.png) |
+| 03 | Department Dependencies and Hand-Off Loops | Linked tasks run in parallel (Water and Electricity) or wait on prerequisites (Road waits for pipe fix). Unchanged `A → B → A` loops halt and alert senior officers. | 89 passed · [Work Orders](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) · [Screenshot](../../Syntax_Squad/03_Demo/Screenshots/15_duty_work_orders.png) |
+| 04 | Field Verification and Anti-Spoofing | Before/after photo comparisons using SHA-256 and normalized pixel hashes flag reused/cropped copies. Uncertainty requests more evidence; human reviewers decide. | 14 passed · [GRV-136 Detail](https://d397u3xd8kh7nq.cloudfront.net/grievances/GRV-2026-000136) · [Screenshot](../../Syntax_Squad/03_Demo/Screenshots/19_grievance_detail_GRV_136.png) |
+| 05 | Silent Citizens and Poor Connectivity | Saved account drafts restore fields and photos; `submissionQueue.ts` retries offline submissions idempotently. Silence never closes a case. | 6 integration skipped offline · [Saved Drafts](https://dq8boqvd8dkmu.cloudfront.net/cases) |
+| 06 | Recurring Hotspots and Root Causes | Separates simultaneous duplicates from distinct recurring incidents months apart, citing older `GRV-` IDs, dates, and qualified preventive checks. | 24 passed · [Hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) · [Screenshot](../../Syntax_Squad/03_Demo/Screenshots/13_addressal_hotspots.png) |
+| 07 | Reopening and Escalating Missed Deadlines | Disputes reopen the same `GRV-` ID. Deduplicated ladder `DUTY → SUPERVISOR → SENIOR → INTERVENTION_REQUIRED` spans 28 departments (84 mappings). | 7 passed · [GRV-133 Replay](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000133) · [Screenshot](../../Syntax_Squad/03_Demo/Screenshots/tc_live_replay_GRV_133.png) |
 
 **Automated test summary (`E2E_LIVE_PROOF_REPORT.md`):** **264 passed · 66 skipped (live Redis/Supabase integration) · 0 failed.**
 
@@ -144,31 +138,39 @@ Detailed file-level documentation, security notes, costing engine rates, and sca
 
 ## Visual Showcase
 
-| Citizen Landing | Conversational Intake |
-| :---: | :---: |
-| [![Citizen Landing](Syntax_Squad/03_Demo/Screenshots/annotated/01_citizen_landing.png)](https://dq8boqvd8dkmu.cloudfront.net/) | [![File a Grievance](Syntax_Squad/03_Demo/Screenshots/annotated/02_citizen_report.png)](https://dq8boqvd8dkmu.cloudfront.net/report) |
+Unedited screenshots of the live deployment. Select an image to open that page (officer pages need sign-in).
 
-| Saved Drafts and History | Grievance Tracking |
+| Citizen Portal Home | Citizen Account Sign-In |
 | :---: | :---: |
-| [![Saved Drafts](Syntax_Squad/03_Demo/Screenshots/annotated/08_citizen_account_cases.png)](https://dq8boqvd8dkmu.cloudfront.net/cases) | [![Track Grievance](Syntax_Squad/03_Demo/Screenshots/annotated/03_citizen_track.png)](https://dq8boqvd8dkmu.cloudfront.net/track) |
+| [![Citizen Portal Home](../../Syntax_Squad/03_Demo/Screenshots/01_citizen_landing.png)](https://dq8boqvd8dkmu.cloudfront.net/) | [![Citizen Account Sign-In](../../Syntax_Squad/03_Demo/Screenshots/02_citizen_report.png)](https://dq8boqvd8dkmu.cloudfront.net/report) |
+| Entry point to file a grievance, with or without an account, or track one. | Sign in or create an account to keep reports together, or file anonymously. |
 
-| Super Admin Dashboard | System Telemetry and Costing |
+| Grievance Tracking | From Report to Resolution |
 | :---: | :---: |
-| [![Admin Dashboard](Syntax_Squad/03_Demo/Screenshots/annotated/10_admin_dashboard.png)](https://d397u3xd8kh7nq.cloudfront.net/dashboard) | [![System Telemetry and Cost](Syntax_Squad/03_Demo/Screenshots/annotated/11_admin_system_telemetry_cost.png)](https://d397u3xd8kh7nq.cloudfront.net/system-telemetry) |
+| [![Grievance Tracking](../../Syntax_Squad/03_Demo/Screenshots/03_citizen_track.png)](https://dq8boqvd8dkmu.cloudfront.net/track) | [![From Report to Resolution](../../Syntax_Squad/03_Demo/Screenshots/09_citizen_before_after_channels.png)](https://dq8boqvd8dkmu.cloudfront.net/) |
+| Public progress by grievance ID; a receipt token unlocks protected details. | Home page section explaining what happens after a report is filed. |
 
-| Live Workflow Graph | Live Case Replay (GRV-2026-000132) |
+| Super Admin Dashboard | System Telemetry and Cost |
 | :---: | :---: |
-| [![Workflow Graph](Syntax_Squad/03_Demo/Screenshots/annotated/05_public_workflow_telemetry.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) | [![Case Replay GRV-132](Syntax_Squad/03_Demo/Screenshots/annotated/06_public_telemetry_GRV_132.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) |
+| [![Super Admin Dashboard](../../Syntax_Squad/03_Demo/Screenshots/10_admin_dashboard.png)](https://d397u3xd8kh7nq.cloudfront.net/dashboard) | [![System Telemetry and Cost](../../Syntax_Squad/03_Demo/Screenshots/11_admin_system_telemetry_cost.png)](https://d397u3xd8kh7nq.cloudfront.net/system-telemetry) |
+| District analytics: grievances, incidents, SLA breaches, departments and talukas. | Estimated AI spend, calls and tokens, split by provider. |
 
-| Policy Snapshots (V1–V4) | Recurring Hotspots |
+| Public Workflow Graph | Case Replay GRV-2026-000132 |
 | :---: | :---: |
-| [![Policy Snapshots](Syntax_Squad/03_Demo/Screenshots/annotated/14_addressal_policies.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) | [![Hotspots](Syntax_Squad/03_Demo/Screenshots/annotated/13_addressal_hotspots.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) |
+| [![Public Workflow Graph](../../Syntax_Squad/03_Demo/Screenshots/05_public_workflow_telemetry.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) | [![Case Replay GRV-2026-000132](../../Syntax_Squad/03_Demo/Screenshots/06_public_telemetry_GRV_132.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) |
+| Workflow stages and recorded events for one grievance. | Replay of 24 recorded events, including an officer routing decision. |
 
-| Work Orders and Dependencies | Public AI Audit Logs |
+| Policy Updates | Incident Hotspots |
 | :---: | :---: |
-| [![Work Orders](Syntax_Squad/03_Demo/Screenshots/annotated/15_duty_work_orders.png)](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) | [![Public AI Logs](Syntax_Squad/03_Demo/Screenshots/annotated/07_public_ai_logs.png)](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) |
+| [![Policy Updates](../../Syntax_Squad/03_Demo/Screenshots/14_addressal_policies.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) | [![Incident Hotspots](../../Syntax_Squad/03_Demo/Screenshots/13_addressal_hotspots.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) |
+| Version V4 in use; changed files are uploaded to prepare V5. | Open incidents with two or more complaints, ranked by report count. |
 
-Additional screenshots (including official notices, node presentation guide, and `GRV-2026-000136` full detail) are in [`Syntax_Squad/03_Demo/Screenshots/annotated/`](Syntax_Squad/03_Demo/Screenshots/annotated/).
+| Duty Officer Work Orders | AI Audit Trace |
+| :---: | :---: |
+| [![Duty Officer Work Orders](../../Syntax_Squad/03_Demo/Screenshots/15_duty_work_orders.png)](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) | [![AI Audit Trace](../../Syntax_Squad/03_Demo/Screenshots/tc_ai_audit_5field.png)](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) |
+| Assigned work orders with status and SLA deadlines. | Public decision trace for GRV-2026-000136: intake, enrichment and policy checks. |
+
+More screenshots, including official notices, the intake node guide and the GRV-2026-000136 detail page, are in [`Syntax_Squad/03_Demo/Screenshots/`](../../Syntax_Squad/03_Demo/Screenshots/).
 
 ---
 
@@ -250,7 +252,7 @@ Syntax_Squad/
 
 ## Quick Start
 
-See [`Installation_Guide.md`](Syntax_Squad/06_Setup_Instructions/Installation_Guide.md) and [`Environment_Configuration.md`](Syntax_Squad/06_Setup_Instructions/Environment_Configuration.md).
+See [`Installation_Guide.md`](../../Syntax_Squad/06_Setup_Instructions/Installation_Guide.md) and [`Environment_Configuration.md`](../../Syntax_Squad/06_Setup_Instructions/Environment_Configuration.md).
 
 ```bash
 # Citizen Web Portal

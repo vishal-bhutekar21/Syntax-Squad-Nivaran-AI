@@ -170,11 +170,11 @@ Result:  7 passed, 31 skipped in 0.12s
 | Live case replay GRV-133 (Electricity WO) | `03_Demo/Screenshots/tc_live_replay_GRV_133.png` | 03 |
 | AI audit 5-field log entry (zoomed) | `03_Demo/Screenshots/tc_ai_audit_5field.png` | 02 |
 | Grievance detail GRV-2026-000136 | `03_Demo/Screenshots/19_grievance_detail_GRV_136.png` | 07 |
-| Annotated — Intake Agent modal | `03_Demo/Screenshots/annotated/17_telemetry_node_guide_GRV_132.png` | 03 |
-| Annotated — Addressal queue | `03_Demo/Screenshots/annotated/12_addressal_queue.png` | 07 |
-| Annotated — Recurring hotspots | `03_Demo/Screenshots/annotated/13_addressal_hotspots.png` | 06 |
-| Annotated — Policy V4→V5 upload | `03_Demo/Screenshots/annotated/14_addressal_policies.png` | 01 |
-| Annotated — Work orders w/ proof | `03_Demo/Screenshots/annotated/15_duty_work_orders.png` | 04 |
+| Intake Agent modal | `03_Demo/Screenshots/17_telemetry_node_guide_GRV_132.png` | 03 |
+| Addressal queue | `03_Demo/Screenshots/12_addressal_queue.png` | 07 |
+| Recurring hotspots | `03_Demo/Screenshots/13_addressal_hotspots.png` | 06 |
+| Policy V4→V5 upload | `03_Demo/Screenshots/14_addressal_policies.png` | 01 |
+| Work orders w/ proof | `03_Demo/Screenshots/15_duty_work_orders.png` | 04 |
 
 ---
 

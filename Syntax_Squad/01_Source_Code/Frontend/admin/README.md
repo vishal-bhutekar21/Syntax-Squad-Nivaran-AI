@@ -9,7 +9,7 @@ RAG precedents, and live dashboard stats.
 > interactive for a hackathon demo with **no backend required**. Every action
 > updates local state and appends an audit entry, so the console "feels live"
 > ("human-look actions"). The real admin APIs do not exist yet — they are fully
-> specified in [`docs/ADMIN_DASHBOARD_ARCHITECTURE.md`](../../docs/ADMIN_DASHBOARD_ARCHITECTURE.md)
+> specified in [`docs/ADMIN_DASHBOARD_ARCHITECTURE.md`](../../../02_Documentation/docs/ADMIN_DASHBOARD_ARCHITECTURE.md)
 > and wiring to them is a drop-in (see **Going live** below).
 
 ## Stack

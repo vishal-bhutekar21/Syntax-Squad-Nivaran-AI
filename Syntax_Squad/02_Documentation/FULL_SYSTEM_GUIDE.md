@@ -1,7 +1,5 @@
 # Nivaran AI — Full Visual System Guide
 
-![Nivaran AI Hero Banner](../03_Demo/Screenshots/annotated/00_nivaran_hero_banner.png)
-
 > **Team Syntax Squad · HackFusion 4.0 · Nanded District, Maharashtra**
 > Quick links: [Live Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/) · [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [Live Workflow Graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [**Langfuse Trace ↗**](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074) · [Back to Main README](../../README.md)
 
@@ -80,47 +78,56 @@ flowchart LR
 
 ### All 7 Mandatory Extensions — Live Proof Summary
 
-![7 Extensions Matrix](../03_Demo/Screenshots/annotated/00_7_extensions_matrix.png)
-
 | # | Extension | Tests | Live Proof |
 | --- | :--- | :---: | :--- |
-| **01** | **Live Policy & Schema Changes (V1–V4)** | ✅ 115 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Policy UI](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) · [📸](../03_Demo/Screenshots/annotated/14_addressal_policies.png) |
-| **02** | **Adversarial Inputs & Prompt Injection** | ✅ 15 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [AI Audit](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [📸](../03_Demo/Screenshots/annotated/tc_ai_audit_5field.png) |
-| **03** | **Department Dependencies & Hand-Off Loops** | ✅ 89 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [GRV-136](https://d397u3xd8kh7nq.cloudfront.net/grievances/GRV-2026-000136) · [📸](../03_Demo/Screenshots/annotated/19_grievance_detail_GRV_136.png) |
-| **04** | **Field Verification & Anti-Spoofing** | ✅ 14 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Work Orders](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) · [📸](../03_Demo/Screenshots/annotated/15_duty_work_orders.png) |
-| **05** | **Silent Citizens & Poor Connectivity** | ✅ API live | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [/api/health](https://dq8boqvd8dkmu.cloudfront.net/api/health) · [📸](../03_Demo/Screenshots/annotated/tc_live_health_api.png) |
-| **06** | **Recurring Hotspots & Root Causes** | ✅ 24 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) · [📸](../03_Demo/Screenshots/annotated/13_addressal_hotspots.png) |
-| **07** | **Reopening & Escalating Missed Deadlines** | ✅ 7 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Replay GRV-133](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000133) · [📸](../03_Demo/Screenshots/annotated/tc_live_replay_GRV_133.png) |
+| **01** | **Live Policy & Schema Changes (V1–V4)** | ✅ 115 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Policy UI](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) · [📸](../03_Demo/Screenshots/14_addressal_policies.png) |
+| **02** | **Adversarial Inputs & Prompt Injection** | ✅ 15 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [AI Audit](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [📸](../03_Demo/Screenshots/tc_ai_audit_5field.png) |
+| **03** | **Department Dependencies & Hand-Off Loops** | ✅ 89 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [GRV-136](https://d397u3xd8kh7nq.cloudfront.net/grievances/GRV-2026-000136) · [📸](../03_Demo/Screenshots/19_grievance_detail_GRV_136.png) |
+| **04** | **Field Verification & Anti-Spoofing** | ✅ 14 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Work Orders](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) · [📸](../03_Demo/Screenshots/15_duty_work_orders.png) |
+| **05** | **Silent Citizens & Poor Connectivity** | ✅ API live | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [/api/health](https://dq8boqvd8dkmu.cloudfront.net/api/health) · [📸](../03_Demo/Screenshots/tc_live_health_api.png) |
+| **06** | **Recurring Hotspots & Root Causes** | ✅ 24 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) · [📸](../03_Demo/Screenshots/13_addressal_hotspots.png) |
+| **07** | **Reopening & Escalating Missed Deadlines** | ✅ 7 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Replay GRV-133](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000133) · [📸](../03_Demo/Screenshots/tc_live_replay_GRV_133.png) |
 
 **Total: 264 passed, 66 skipped (integration-only, need live Supabase/Redis), 0 failed** — full details in [`E2E_LIVE_PROOF_REPORT.md`](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md).
 
 ---
 
-## 4. Visual Screenshot Walkthrough (Annotated)
-
-### Omnichannel Input Flow
-![Omnichannel Input Flow](../03_Demo/Screenshots/annotated/00_omnichannel_input_flow.png)
+## 4. Visual Screenshot Walkthrough
 
 ### Citizen Landing Page (Multilingual Entry & Nanded Focus)
-![Citizen Landing](../03_Demo/Screenshots/annotated/01_citizen_landing.png)
+![Citizen Landing](../03_Demo/Screenshots/01_citizen_landing.png)
+
+*Portal home: file a grievance (with or without an account) or track one.*
 
 ### Conversational Grievance Intake (`/report`)
-![File a Grievance](../03_Demo/Screenshots/annotated/02_citizen_report.png)
+![File a Grievance](../03_Demo/Screenshots/02_citizen_report.png)
+
+*Account sign-in shown before filing; anonymous filing is also offered.*
 
 ### Citizen Grievance Tracking (`/track`) — Zero Silent Drops
-![Track a Grievance](../03_Demo/Screenshots/annotated/03_citizen_track.png)
+![Track a Grievance](../03_Demo/Screenshots/03_citizen_track.png)
+
+*Lookup by grievance ID, with an optional receipt token for protected details.*
 
 ### Officer & Admin Role-Based Sign-In (`/accounts`)
 ![Officer Sign-In](../03_Demo/Screenshots/04_officer_signin.png)
 
+*Officer console sign-in by role or department.*
+
 ### Public 10-Node Live Workflow Telemetry Graph (`/public/telemetry`)
-![Public Workflow Telemetry](../03_Demo/Screenshots/annotated/05_public_workflow_telemetry.png)
+![Public Workflow Telemetry](../03_Demo/Screenshots/05_public_workflow_telemetry.png)
+
+*Workflow stages and recorded events for GRV-2026-000136.*
 
 ### Live Case Replay (`GRV-2026-000132`) — Planning Retry & Work Order
-![Live Case Replay GRV-2026-000132](../03_Demo/Screenshots/annotated/06_public_telemetry_GRV_132.png)
+![Live Case Replay GRV-2026-000132](../03_Demo/Screenshots/06_public_telemetry_GRV_132.png)
+
+*Replay of 24 recorded events for GRV-2026-000132.*
 
 ### Public `AI_SYSTEM` Audit Logs (`/public/ai-logs`)
-![Public AI Logs](../03_Demo/Screenshots/annotated/07_public_ai_logs.png)
+![Public AI Logs](../03_Demo/Screenshots/07_public_ai_logs.png)
+
+*List of published cases; selecting one opens its decision trace.*
 
 ---
 
