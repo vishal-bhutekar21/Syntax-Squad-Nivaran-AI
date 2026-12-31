@@ -18,6 +18,24 @@ File and track civic complaints in **Marathi, Hindi, or English** by web chat, v
 
 ---
 
+## All Applications & Channels
+
+Nivaran AI is built as a **true multi-platform, multi-channel civic platform** — citizens can reach the same AI intake backend from whichever device or channel is easiest for them:
+
+| Platform / Channel | Technology | Location in Repo | What It Does |
+| :--- | :--- | :--- | :--- |
+| **Mobile App (iOS & Android)** | **Flutter** (Dart) | `Syntax_Squad/01_Source_Code/Frontend/mobile/` | Native **iOS & Android** citizen app for multilingual grievance filing, voice input, photos, draft recovery, and live tracking |
+| **Citizen Web & Desktop Portal** | **React + TypeScript + Vite** | `Syntax_Squad/01_Source_Code/Frontend/web/` | Full responsive **website & desktop** citizen experience ([live portal](https://dq8boqvd8dkmu.cloudfront.net/)) — landing page, chat intake, track, saved drafts |
+| **Officer & Admin Desktop Console** | **React + TypeScript + Vite** | `Syntax_Squad/01_Source_Code/Frontend/admin/` | Role-based **web/desktop** workspace for Addressal Officers, Duty Officers, and Super Admins ([live console](https://d397u3xd8kh7nq.cloudfront.net/accounts)) |
+| **Vapi AI Voice Calling Agent** | **Vapi + Deepgram + FastAPI** | `Syntax_Squad/01_Source_Code/Backend/services/adapters/vapi/` | Inbound **phone & web voice calling** agent with natural English/Hindi/Hinglish/Marathi confirmation and auto-skipped optional photos |
+| **Telegram Bot** | **Python Bot Adapter** | `Syntax_Squad/01_Source_Code/Backend/services/telegram-bot/` | File and confirm civic grievances directly inside **Telegram** using the same intake session API |
+| **Municipal MCP Server** | **Model Context Protocol (OAuth)** | `Syntax_Squad/01_Source_Code/Backend/municipal-grievance-mcp/` | Citizen-facing **MCP server** connecting ChatGPT, Gemini, and other AI clients to Nivaran with OAuth PKCE |
+| **Email Agent & Notice Collector** | **Python Workers** | `Syntax_Squad/01_Source_Code/Backend/services/email-agent/`, `services/notice-collector/` | Citizen email notifications/intake and audited department notice collection |
+
+> **Frontend summary:** **Flutter** powers the **iOS & Android** mobile apps (`mobile/`), while **React (TypeScript + Vite)** powers the **website & desktop** citizen portal (`web/`) and officer/admin consoles (`admin/`).
+
+---
+
 ## Live Portals & Demo URLs
 
 ### Citizen Portal
