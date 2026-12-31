@@ -36,6 +36,19 @@ Citizens file and track complaints in **Marathi, Hindi, or English** across web,
 | Hotspots | Clustered recurring incidents and root-cause evidence | [d397u3xd8kh7nq.cloudfront.net/addressal/hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) |
 | Policy Updates | Live versioned policy snapshots (V1–V4) | [d397u3xd8kh7nq.cloudfront.net/addressal/policies](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) |
 
+### Demo Access for HackFusion Organizers
+Demo accounts for evaluating this hackathon deployment. Password for all accounts: **`123456`**
+
+| Login | Account | Sign in at |
+| :--- | :--- | :--- |
+| Super Admin | `superadmin` | [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) |
+| Super Admin (view only) | `superadmin_readonly` | [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) |
+| Addressal Officer | `resolver` | [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) |
+| Department Duty Officers | `officer.d001` to `officer.d020` | [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) |
+| Citizen | `citizen@example.test` | [Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/signin) |
+
+In the Officer Console, pick the account from the **Role or department** list.
+
 ### Public Observability and Health
 | Resource | Access | URL |
 | :--- | :--- | :--- |
