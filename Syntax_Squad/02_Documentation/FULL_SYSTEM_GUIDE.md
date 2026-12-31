@@ -1,7 +1,30 @@
 # Nivaran AI — Full Visual System Guide
 
+![Nivaran AI Hero Banner](../03_Demo/Screenshots/annotated/00_nivaran_hero_banner.png)
+
 > **Team Syntax Squad · HackFusion 4.0 · Nanded District, Maharashtra**
-> Quick links: [Live Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/) · [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [Live Workflow Graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [Back to Main README](../../README.md)
+> Quick links: [Live Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/) · [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [Live Workflow Graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [**Langfuse Trace ↗**](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074) · [Back to Main README](../../README.md)
+
+## 🔭 Public Observability & Live Langfuse Traces
+
+| Resource | URL | What You See |
+| :--- | :--- | :--- |
+| **Live 10-Node Workflow Graph** | [/public/telemetry](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) | Real-time LangGraph node status |
+| **Public `AI_SYSTEM` Audit Logs** | [/public/ai-logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) | 5-field decisions, reasoning, model calls |
+| **Langfuse — Retrieval, Clustering & Verified Action** | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074) | Full RAG + clustering + action verification |
+| **Langfuse — 5-Field `AI_SYSTEM` Audit Observation** | [Observation ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074?observation=f8a9e0bdc90a7f99&mobileTab=info) | Exact 5-field audit entry |
+| **Langfuse — Sensitive Case in Human Review** | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/85892396161a35d58a0cdb83bb755c68) | Sensitive case never auto-closed |
+| **Langfuse — Proactive SLA Breach Alert** | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/de5d9447165dd5dfee181903ad2b085b) | SLA breach escalation |
+
+## 🎬 Demo Video Walkthrough (2–5 Minutes)
+
+> **[▶ Add YouTube / Drive Link Here]**
+
+| # | Scenario | Portal URL | Langfuse Trace |
+| :---: | :--- | :--- | :--- |
+| **1** | Routine grievance auto-resolved / verified digital action | [File grievance](https://dq8boqvd8dkmu.cloudfront.net/report) | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074) |
+| **2** | Sensitive grievance kept in human review — never auto-closed | [Addressal queue](https://d397u3xd8kh7nq.cloudfront.net/addressal/queue) | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/85892396161a35d58a0cdb83bb755c68) |
+| **3** | Duplicate grouping + proactive SLA escalation | [Hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/de5d9447165dd5dfee181903ad2b085b) |
 
 ---
 
@@ -56,6 +79,9 @@ flowchart LR
 8. **Observability, Audit & Costing:** Five-field `AI_SYSTEM` audit records, Langfuse traces, live 10-node workflow graph, and append-only USD/INR costing (`usage_pricing.py`, Fed H.10 reference FX `1 USD = ₹92.84`).
 
 ### All 7 Mandatory Extensions — Live Proof Summary
+
+![7 Extensions Matrix](../03_Demo/Screenshots/annotated/00_7_extensions_matrix.png)
+
 | # | Extension | Tests | Live Proof |
 | --- | :--- | :---: | :--- |
 | **01** | **Live Policy & Schema Changes (V1–V4)** | ✅ 115 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Policy UI](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) · [📸](../03_Demo/Screenshots/annotated/14_addressal_policies.png) |

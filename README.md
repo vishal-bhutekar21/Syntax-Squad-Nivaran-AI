@@ -1,5 +1,7 @@
 <div align="center">
 
+![Nivaran AI Hero Banner](Syntax_Squad/03_Demo/Screenshots/annotated/00_nivaran_hero_banner.png)
+
 # Nivaran AI — by Syntax Squad
 
 **Multilingual municipal grievance platform for citizens, resolving officers, and department teams.**
@@ -11,7 +13,7 @@ File and track civic complaints in **Marathi, Hindi, or English** by web chat, v
 ![Live on AWS](https://img.shields.io/badge/Status-Live%20on%20AWS-success?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Hindi%20%7C%20Marathi-orange?style=for-the-badge)
 
-[**Full Visual Guide**](Syntax_Squad/02_Documentation/FULL_SYSTEM_GUIDE.md) · [**Live Citizen Portal**](https://dq8boqvd8dkmu.cloudfront.net/) · [**Officer Console**](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [**Public Workflow Graph**](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [**Public AI Logs**](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [**Backend Health**](https://dq8boqvd8dkmu.cloudfront.net/api/health)
+[**Full Visual Guide**](Syntax_Squad/02_Documentation/FULL_SYSTEM_GUIDE.md) · [**Live Citizen Portal**](https://dq8boqvd8dkmu.cloudfront.net/) · [**Officer Console**](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [**Public Workflow Graph**](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [**Public AI Logs**](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [**Backend Health**](https://dq8boqvd8dkmu.cloudfront.net/api/health) · [**Langfuse Trace ↗**](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074)
 
 </div>
 
@@ -122,6 +124,35 @@ Backend health        https://dq8boqvd8dkmu.cloudfront.net/api/health
 
 ---
 
+## 🔭 Public Observability & Live Langfuse Traces
+
+> All links below require **no login**. Open them directly to verify every AI decision in production.
+
+| Resource | URL | What You See |
+| :--- | :--- | :--- |
+| **Live 10-Node Workflow Graph** | [/public/telemetry](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) | Real-time LangGraph node status for all active grievances |
+| **Public `AI_SYSTEM` Audit Logs** | [/public/ai-logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) | Audited 5-field decisions, reasoning, and model calls — no login |
+| **Langfuse — Retrieval, Clustering & Verified Digital Action** | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074) | Full RAG + clustering + action verification trace |
+| **Langfuse — Original 5-Field `AI_SYSTEM` Audit Observation** | [Observation ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074?observation=f8a9e0bdc90a7f99&mobileTab=info) | The exact 5-field audit log entry in Langfuse |
+| **Langfuse — Sensitive Case Kept in Human Review** | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/85892396161a35d58a0cdb83bb755c68) | Sensitive grievance never auto-closed — routed to officer |
+| **Langfuse — Proactive SLA Breach Alert** | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/de5d9447165dd5dfee181903ad2b085b) | SLA breach escalation with deduplicated ownership ladder |
+
+---
+
+## 🎬 Demo Video Walkthrough (2–5 Minutes)
+
+> **[▶ Add YouTube / Drive Link Here]** — paste your recording URL and remove this placeholder.
+
+Cover these **3 mandatory HackFusion 4.0 scenarios** in order:
+
+| # | Scenario | Portal URL | Langfuse Trace |
+| :---: | :--- | :--- | :--- |
+| **1** | **Routine grievance auto-resolved / verified digital action** — file a street-lighting complaint, watch AI resolve it without human intervention, verify before/after photo hash | [File grievance](https://dq8boqvd8dkmu.cloudfront.net/report) | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074) |
+| **2** | **Sensitive grievance kept in human review** — complaint flagged as sensitive, Policy Shield routes to Addressal Officer, never auto-closed | [Addressal queue](https://d397u3xd8kh7nq.cloudfront.net/addressal/queue) | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/85892396161a35d58a0cdb83bb755c68) |
+| **3** | **Duplicate grouping + proactive SLA escalation** — two citizens report the same pothole, deduplicated under one incident, SLA breach alerts DUTY → SUPERVISOR | [Hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) | [Trace ↗](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/de5d9447165dd5dfee181903ad2b085b) |
+
+---
+
 ## Deep-Dive Analysis & HackFusion 4.0 Extensions
 
 Full technical breakdown (exact files, SQL migrations, tests, security, costing engine, scaling architecture, and mock dataset alignment): **[`EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md`](Syntax_Squad/02_Documentation/EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md)**
@@ -137,6 +168,9 @@ Full technical breakdown (exact files, SQL migrations, tests, security, costing 
 | **06** | **Real-World Action (Tool Use)** | Executes DB state updates, department assignments, outbox events, notifications, and verified synthetic digital actions |
 
 ### All 7 Mandatory Extensions
+
+![7 Extensions Matrix](Syntax_Squad/03_Demo/Screenshots/annotated/00_7_extensions_matrix.png)
+
 | # | Extension | How Syntax Squad Solved It | Live Proof |
 | --- | :--- | :--- | :--- |
 | **01** | **Live Policy & Schema Changes (V1–V4)** | Atomic PostgreSQL policy snapshots activate **without restarts**. Open cases keep their ID/history, count shortened deadlines from original submission, and ask only newly required fields (**24,000 policy comparisons passed**). | ✅ 115 passed · [E2E Report](Syntax_Squad/04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Policy UI](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) · [📸](Syntax_Squad/03_Demo/Screenshots/annotated/14_addressal_policies.png) |
@@ -150,7 +184,19 @@ Full technical breakdown (exact files, SQL migrations, tests, security, costing 
 ### Costing, Observability & Extra Features
 - **Real-Time Costing Engine (`usage_pricing.py`):** Append-only `ai_usage_events` priced in USD & INR (Fed H.10 reference rate `1 USD = ₹92.84`) covering DeepSeek tokens, Gemini embeddings (`$0` on cache hit), Deepgram Nova-3 STT, and Flux TTS.
 - **Public No-Login Observability:** [10-node live workflow graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Case replay `GRV-2026-000132`](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) · [Public AI logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · `AI_SYSTEM` 5-field audit schema + Langfuse traces.
-- **Extras Beyond the Problem Statement:** Native **Flutter (iOS & Android)** app · **Vapi AI phone/web voice agent** (`v3`, natural Hindi/Marathi/English confirmation & auto-skipped optional photos) · **Municipal MCP OAuth server** · **Telegram bot** · **Official department notices & audited Electricity outage lookup** · **Zero-downtime policy upload/preview UI**.
+
+### Extra Features Beyond the Problem Statement
+
+| # | Feature | Status | Code Location | Screenshot |
+| :---: | :--- | :---: | :--- | :---: |
+| 1 | **Native Flutter Mobile App (iOS & Android)** — full citizen intake, voice, photos, offline draft recovery | ✅ | `01_Source_Code/Frontend/mobile/` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/01_citizen_landing.png) |
+| 2 | **Vapi AI Phone & Web Voice Calling Agent** — `+1 346-287-7135` · natural EN/HI/MR confirm · auto-skip optional photos | 🟢 **LIVE** | `01_Source_Code/Backend/services/adapters/vapi/` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/02_citizen_report.png) |
+| 3 | **Municipal MCP OAuth PKCE Server** — connects **Claude, ChatGPT & Gemini** to Nivaran's intake API | ✅ | `01_Source_Code/Backend/municipal-grievance-mcp/` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/01_citizen_landing.png) |
+| 4 | **Telegram Bot Intake** — file and confirm civic grievances inside Telegram | 🟢 **LIVE** | `01_Source_Code/Backend/services/telegram-bot/` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/02_citizen_report.png) |
+| 5 | **Official Dept Notices & Audited Electricity Outage Lookup** — officers publish circular PDFs with citizen steps | ✅ | `01_Source_Code/Backend/services/notice-collector/` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/16_duty_official_notices.png) |
+| 6 | **10-Node Live Presentation Workflow Graph + Node Guides** — public no-login telemetry with per-node tech stack modals | ✅ | `01_Source_Code/Frontend/admin/` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/05_public_workflow_telemetry.png) · [📸](Syntax_Squad/03_Demo/Screenshots/annotated/17_telemetry_node_guide_GRV_132.png) |
+| 7 | **Real-Time USD/INR Costing Module** — append-only `ai_usage_events`, Fed H.10 FX `1 USD = ₹92.84`, ₹6.07 total AI spend | ✅ | `01_Source_Code/Backend/services/api/usage_pricing.py` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/11_admin_system_telemetry_cost.png) |
+| 8 | **Versioned Policy Preview & Upload UI** — zero-downtime V1→V4 live, V5 CSV upload slot | ✅ | `01_Source_Code/Frontend/admin/` | [📸](Syntax_Squad/03_Demo/Screenshots/annotated/14_addressal_policies.png) |
 
 ---
 

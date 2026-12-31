@@ -1,0 +1,107 @@
+# Data Dictionary — Nivaran AI Sample Test Data
+
+**Team Syntax Squad · HackFusion 4.0 · 31 Dec 2026**
+
+This folder contains synthetic datasets used for testing and demonstration. **No real citizen personal data is present** — all names, phone numbers, and IDs are fabricated.
+
+---
+
+## Files in This Folder
+
+| File | Type | Rows | Description |
+| :--- | :---: | :---: | :--- |
+| `grievance_category_master.csv` | CSV | ~200 | Master list of grievance categories and subcategories |
+| `department_directory.csv` | CSV | ~30 | Municipal department names, codes, and SLA defaults |
+| `mock_grievance_history.csv` | CSV | ~50 | Synthetic historical grievances for RAG and clustering tests |
+| `sample_test_scenarios.json` | JSON | 21 | Structured E2E test payloads covering all 7 extensions |
+| `README_dataset_notes.txt` | TXT | — | Original field notes on the dataset |
+
+---
+
+## `grievance_category_master.csv`
+
+| Column | Type | Description |
+| :--- | :--- | :--- |
+| `category_id` | string | Unique category identifier (e.g., `CAT_001`) |
+| `category_name` | string | Top-level grievance category (e.g., `Road and Infrastructure`) |
+| `subcategory_name` | string | Specific sub-type (e.g., `Pothole — Large`) |
+| `default_department` | string | Department typically assigned for this subcategory |
+| `default_sla_hours` | integer | Default SLA in hours for resolution |
+| `ai_eligible` | boolean | Whether AI Agent Lane can auto-resolve without human review |
+| `sensitive_flag` | boolean | Whether category triggers mandatory human review (never auto-closed) |
+| `policy_version` | string | Minimum policy version that introduced this row (`V1`–`V4`) |
+
+---
+
+## `department_directory.csv`
+
+| Column | Type | Description |
+| :--- | :--- | :--- |
+| `dept_code` | string | Short code (e.g., `ELEC`, `WATER`) |
+| `dept_name` | string | Full department name |
+| `parent_dept` | string | Parent department code (nullable) |
+| `responsibility_ladder` | string | Escalation sequence: `DUTY,SUPERVISOR,SENIOR,INTERVENTION_REQUIRED` |
+| `default_sla_hours` | integer | Department-level SLA override |
+| `can_receive_work_orders` | boolean | Whether department has duty officers in Nivaran |
+
+---
+
+## `mock_grievance_history.csv`
+
+| Column | Type | Description |
+| :--- | :--- | :--- |
+| `grv_id` | string | Synthetic `GRV-YYYY-NNNNNN` identifier |
+| `inc_id` | string | Linked incident ID (`INC-YYYY-NNNNNN`) or null if standalone |
+| `category` | string | Grievance category (from category master) |
+| `subcategory` | string | Grievance subcategory |
+| `taluka` | string | Nanded sub-district |
+| `landmark` | string | Free-text landmark (synthetic) |
+| `ward` | string | Municipal ward number |
+| `status` | string | `OPEN`, `CLOSED`, `WAITING_ON_DEPT`, `AI_REVIEW`, `REOPENED` |
+| `submitted_at` | ISO 8601 | Submission timestamp (synthetic) |
+| `resolved_at` | ISO 8601 | Resolution timestamp or null |
+| `policy_version` | string | Policy version active at submission |
+| `ai_lane` | boolean | Whether resolved by AI Agent Lane |
+| `escalated` | boolean | Whether SLA escalation was triggered |
+| `recurrence_count` | integer | Number of times this location/category recurred |
+
+---
+
+## `sample_test_scenarios.json`
+
+Top-level keys map to each of the 7 HackFusion 4.0 extensions:
+
+| Key | Extension | Scenarios |
+| :--- | :--- | :---: |
+| `ext_01_policy_v1_v4` | Live Policy & Schema Changes | 3 |
+| `ext_02_adversarial_rbac` | Adversarial Inputs & Prompt Injection | 3 |
+| `ext_03_joint_dept_loop_halt` | Department Dependencies & Hand-Off Loops | 3 |
+| `ext_04_anti_spoofing` | Field Verification & Anti-Spoofing | 2 |
+| `ext_05_offline_recovery` | Silent Citizens & Poor Connectivity | 3 |
+| `ext_06_clustering_hotspots` | Recurring Hotspots & Root Causes | 2 |
+| `ext_07_escalation_ladder` | Reopening & Escalating Missed Deadlines | 3 |
+| **Total** | | **21** |
+
+### Scenario Object Schema
+
+```jsonc
+{
+  "id": "EXT01-S01",          // Unique scenario identifier
+  "name": "...",              // Human-readable scenario name
+  "input": { ... },           // Synthetic input payload
+  "expected": { ... },        // Expected output / assertions
+  "assertion": "..."          // Plain-English test description
+}
+```
+
+---
+
+## Relationship to Executed Test Results
+
+The 21 scenarios in `sample_test_scenarios.json` represent the **intent** of the automated pytest suite. The actual executed results (264 passed · 66 skipped · 0 failed) are in [`../E2E_LIVE_PROOF_REPORT.md`](../E2E_LIVE_PROOF_REPORT.md).
+
+**Skipped tests (66):** All belong to `@pytest.mark.integration` and require a live Supabase database and Redis instance. They pass in the production environment (evidence: live portal at `https://dq8boqvd8dkmu.cloudfront.net`) but are skipped in offline CI runs. EXT 05 offline recovery is demonstrated live at `https://d397u3xd8kh7nq.cloudfront.net/public/telemetry` and in `Syntax_Squad/03_Demo/Screenshots/annotated/08_citizen_account_cases.png`.
+
+---
+
+*All data is synthetic. Generated by Team Syntax Squad for HackFusion 4.0.*
