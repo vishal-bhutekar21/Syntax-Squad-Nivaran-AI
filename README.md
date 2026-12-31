@@ -136,13 +136,20 @@ Full technical breakdown (exact files, SQL migrations, tests, security, costing 
 | [![File a grievance](Syntax_Squad/03_Demo/Screenshots/02_citizen_report.png)](https://dq8boqvd8dkmu.cloudfront.net/report) | [![Public AI logs](Syntax_Squad/03_Demo/Screenshots/07_public_ai_logs.png)](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) |
 | Conversational intake with draft review & offline recovery | Audited `AI_SYSTEM` decisions & reasoning logs |
 
+| Track a Grievance | Live Case Replay (`GRV-2026-000132`) |
+| :---: | :---: |
+| [![Track a grievance](Syntax_Squad/03_Demo/Screenshots/03_citizen_track.png)](https://dq8boqvd8dkmu.cloudfront.net/track) | [![Live case replay GRV-2026-000132](Syntax_Squad/03_Demo/Screenshots/06_public_telemetry_GRV_132.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) |
+| Unique `GRV-` tracking ID lookup — zero silent drops | End-to-end replay across workflow nodes & planning retry |
+
 ---
 
 ## System Architecture
 
+[![Nivaran AI System Architecture Diagram](Syntax_Squad/02_Documentation/Architecture_Diagram.png)](Syntax_Squad/02_Documentation/Architecture_Diagram.png)
+
 ```mermaid
 flowchart LR
-    Citizen["Citizen<br/>Web · Mobile · Voice (Vapi) · MCP"] --> Intake["1 · Intake Agent<br/>Clarify & confirm draft"]
+    Citizen["Citizen<br/>Flutter · Web · Vapi · Telegram · MCP"] --> Intake["1 · Intake Agent<br/>Clarify & confirm draft"]
     Intake --> Evidence["2 · Enrichment<br/>RAG precedents & incident clustering"]
     Evidence --> Router["3 · Rules Router<br/>Versioned policy (V1–V4)"]
     Router -->|"Approved digital action"| AI["4 · AI Resolver<br/>Execute & verify"]
@@ -159,6 +166,37 @@ flowchart LR
     class Intake,AI agent
     class Router,Officer decision
 ```
+
+### Mock Datasets & Mandatory `AI_SYSTEM` Audit Schema
+
+All three HackFusion 4.0 synthetic datasets live under `Syntax_Squad/04_Test_Cases/Sample_Test_Data/` (and `01_Source_Code/Database/seed-data/csv/`):
+- `grievance_category_master.csv` — source of truth for categories, SLA days, departments, `Sensitive` & `Identity-Hiding` flags
+- `mock_grievance_history.csv` — 800+ synthetic historical cases powering `pgvector` RAG & SLA baselines
+- `department_directory.csv` — 16-taluka jurisdiction map, departments, routing channels & mock webhooks
+
+Every automated decision records the required five-field audit payload (viewable live in [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs)):
+
+```json
+{
+  "actor": "AI_SYSTEM",
+  "model": "deepseek-v4.1-flash / gemini-embedding-001",
+  "confidence": 0.94,
+  "timestamp": "2026-12-31T00:00:00Z",
+  "reasoning": "Matched category C008 via Category Master; routed to Water/Drainage with supporting RAG precedents."
+}
+```
+
+### Evaluation Rubric & Demo Checklist Alignment
+
+| Criterion (Weight) | How Nivaran AI Addresses It |
+| :--- | :--- |
+| **Real-world problem understanding (20%)** | Nanded district scenario, anonymous-first intake, sensitive-case protection, draft recovery & offline retry |
+| **Technical quality & working agents (20%)** | 6 core capabilities + all 7 extensions live across FastAPI, LangGraph, SQS workers, `pgvector` & React/Flutter |
+| **Innovation & appropriate AI use (15%)** | Policy-gated autonomy, anti-spoofing photo hashes, loop-halting task graph, live USD/INR costing engine |
+| **Feasibility & integration potential (15%)** | Multi-channel (Flutter iOS/Android, React web/desktop, Vapi voice, Telegram, Municipal MCP OAuth, Email) |
+| **Security, privacy & responsible AI (10%)** | Prompt-injection hardening, PII scrubbing, RBAC, token isolation; **sensitive cases never auto-closed** |
+| **Accessibility & inclusion (10%)** | Marathi, Hindi & English text/voice, natural `"Yes"`/`"Haan"`/`"Ho"` confirmation, mobile + phone call access |
+| **Observability & demo quality (10%)** | No-login 10-node live workflow graph, public AI logs, Langfuse traces, `GRV-` case replays, 2× Retina screenshots |
 
 ---
 
