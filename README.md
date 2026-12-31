@@ -187,6 +187,24 @@ Full technical breakdown (exact files, SQL migrations, tests, security, costing 
 | :---: |
 | [![Addressal queue](Syntax_Squad/03_Demo/Screenshots/12_addressal_queue.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/queue) |
 | 61 active · 5 pending · 64 SLA at risk · 3 d overdue |
+### Admin Console — Authenticated Views (Batch 2: 13–17)
+
+| Incident Hotspots | Policy Updates (V4 → V5) |
+| :---: | :---: |
+| [![Recurring hotspots](Syntax_Squad/03_Demo/Screenshots/13_addressal_hotspots.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) | [![Policy updates V4→V5](Syntax_Squad/03_Demo/Screenshots/14_addressal_policies.png)](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) |
+| Top 12 hotspot incidents ranked by grouped GRV count | V4 live · V5 CSV upload slots (dept, categories, rules) |
+
+| Assigned Work Orders | Department Notices |
+| :---: | :---: |
+| [![Duty officer work orders](Syntax_Squad/03_Demo/Screenshots/15_duty_work_orders.png)](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) | [![Department official notices](Syntax_Squad/03_Demo/Screenshots/16_duty_official_notices.png)](https://d397u3xd8kh7nq.cloudfront.net/resolver/official-notices) |
+| 4 assigned · 3 in progress · SLA 4h 33m · proof-verified | Publish dept notices with circular PDFs & citizen steps |
+
+| Live Telemetry — Intake Agent Modal (GRV-2026-000132) |
+| :---: |
+| [![Telemetry node guide GRV-2026-000132](Syntax_Squad/03_Demo/Screenshots/17_telemetry_node_guide_GRV_132.png)](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000132) |
+| Intake Agent node: LangGraph + DeepSeek · safeguards + tools · citizen-confirmed filing |
+
+
 
 ---
 
