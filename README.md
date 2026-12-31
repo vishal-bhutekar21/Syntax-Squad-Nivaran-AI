@@ -9,7 +9,7 @@
 Built for **HackFusion 4.0** by **Team Syntax Squad** (Nanded District, Maharashtra).  
 Citizens file and track complaints in **Marathi, Hindi, or English** across web, desktop, mobile, voice calling, messaging, and AI assistants.
 
-[Full Visual Guide](Syntax_Squad/02_Documentation/FULL_SYSTEM_GUIDE.md) · [Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/) · [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [Live Workflow Graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [Langfuse Traces](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074)
+[Demo Video](https://drive.google.com/file/d/1FXjYFCA2qiy4ChjZK_69n4MTJ9XHAaj-/view?usp=drive_link) · [Full Visual Guide](Syntax_Squad/02_Documentation/FULL_SYSTEM_GUIDE.md) · [Citizen Portal](https://dq8boqvd8dkmu.cloudfront.net/) · [Officer Console](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [Live Workflow Graph](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [Public AI Logs](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [Langfuse Traces](https://us.cloud.langfuse.com/project/cmy4lgxg8002oad0eawlhkpfz/traces/f312ff8d0fd1cdabd75546a560c7a074)
 
 </div>
 
@@ -59,7 +59,7 @@ Citizens file and track complaints in **Marathi, Hindi, or English** across web,
 
 | Format | Duration | Status | Link |
 | :--- | :--- | :--- | :--- |
-| Landscape (16:9) — Marathi Production Film (10 scenes) | 1:20 | Exported | [Google Flow Scene](https://flow.google.com/project/b0bac3a0-252c-4c42-99e5-96c5ca5a8a9b/scene/1ea1d0b5-00be-4e79-9780-4a7d91b338a0) · Drive link pending upload |
+| Landscape (16:9) — Marathi Production Film (10 scenes) | 1:20 | Ready | [Watch on Google Drive](https://drive.google.com/file/d/1FXjYFCA2qiy4ChjZK_69n4MTJ9XHAaj-/view?usp=drive_link) · [Google Flow Scene](https://flow.google.com/project/b0bac3a0-252c-4c42-99e5-96c5ca5a8a9b/scene/1ea1d0b5-00be-4e79-9780-4a7d91b338a0) |
 | Portrait (9:16) — Vertical Reel | ~1:04 | Generating | Google Flow project in progress |
 
 **Required walkthrough scenarios covered:**
