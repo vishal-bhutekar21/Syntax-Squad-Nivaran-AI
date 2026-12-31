@@ -223,7 +223,6 @@ Syntax_Squad/
 │   ├── Project_Overview.pdf
 │   ├── Real_System_Architecture.png
 │   ├── Architecture_Diagram.png
-│   ├── CLAUDE_HANDOFF_REPORT.md
 │   └── docs/
 ├── 03_Demo/
 │   └── Screenshots/            # Raw 2x Retina & annotated showcase images
