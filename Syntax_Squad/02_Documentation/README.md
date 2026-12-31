@@ -59,7 +59,7 @@ Citizens file and track complaints in **Marathi, Hindi, or English** across web,
 
 | Format | Duration | Status | Link |
 | :--- | :--- | :--- | :--- |
-| Landscape (16:9) — Marathi Production Film (10 scenes) | 1:20 | Ready | [Watch on Google Drive](https://drive.google.com/file/d/1FXjYFCA2qiy4ChjZK_69n4MTJ9XHAaj-/view?usp=drive_link) · [Google Flow Scene](https://flow.google.com/project/b0bac3a0-252c-4c42-99e5-96c5ca5a8a9b/scene/1ea1d0b5-00be-4e79-9780-4a7d91b338a0) |
+| Landscape (16:9) — Marathi Production Film (10 scenes) | 1:20 | Ready | [Watch on Google Drive](https://drive.google.com/file/d/1FXjYFCA2qiy4ChjZK_69n4MTJ9XHAaj-/view?usp=drive_link) |
 
 **Required walkthrough scenarios covered:**
 1. Routine complaint structured, routed, and verified with audit trail.
