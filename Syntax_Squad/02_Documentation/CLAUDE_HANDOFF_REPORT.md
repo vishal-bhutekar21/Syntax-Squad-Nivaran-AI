@@ -72,7 +72,9 @@ Each row links to: exact test result, live portal URL, annotated proof screensho
 |--------|-------------|
 | `69a2f0d` | Earlier annotated screenshots 01–07 + hero graphic |
 | `2634532` | Annotated screenshots 08–17 (admin console authenticated views) |
-| `cd31974` | **Final:** 5 live proof screenshots + E2E report + Live Proof column in all 3 docs |
+| `cd31974` | 5 live proof screenshots + E2E report + Live Proof column in all 3 docs |
+| `6f66d15` | CLAUDE_HANDOFF_REPORT initial |
+| `595c0cc` | **Final:** Hero banner + 7-ext matrix + Langfuse traces + Demo Video guide + Extra Features table + sample test data |
 
 ---
 
