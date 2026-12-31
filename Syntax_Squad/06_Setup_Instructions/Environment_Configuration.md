@@ -1,3 +1,34 @@
+# Environment Configuration
+
+The same template is in [`.env.example`](../01_Source_Code/Other_Files/.env.example). Copy it to `.env`, fill in only what you need, and never commit `.env`.
+
+## Minimum for a local run
+
+No cloud account or API key is needed for the API to start. It runs in memory with a mock model:
+
+| Variable | Value | Why |
+| :--- | :--- | :--- |
+| `NIVARAN_ALLOW_INMEMORY` | `1` | Start without Postgres |
+| `LLM_PROVIDER` | `mock` | No model key required |
+| `SEED_DATA_DIR` | path to `01_Source_Code/Database/seed-data/fixtures` | Departments and categories |
+| `PYTHONPATH` | see the [Installation Guide](Installation_Guide.md) | Shared packages in this repository layout |
+
+## Add when you need the feature
+
+| Feature | Variables |
+| :--- | :--- |
+| Postgres persistence | `DATABASE_URL` |
+| DeepSeek or Gemini models | `LLM_PROVIDER`, `DEEPSEEK_API_KEY`, `GEMINI_API_KEY` |
+| Speech | `DEEPGRAM_API_KEY` |
+| Officer and citizen sign-in | `OFFICER_JWT_SECRET`, `CITIZEN_JWT_SECRET` (different random values) |
+| Traces | `LANGFUSE_ENABLED=1`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` |
+| Status email | `CITIZEN_EMAIL_ENABLED=1`, `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` |
+
+The API does not load `.env` by itself; export it in your shell first. Test and release scripts have their own flags, which are not listed here.
+
+## Full template
+
+```bash
 # Nivaran AI — local development (copy to .env; never commit .env)
 # Part 1 is Web/App-first. WhatsApp adapter vars are reserved for Part 2+.
 
@@ -125,7 +156,7 @@ NIVARAN_PLANNER_MODEL=
 NIVARAN_JUDGE_MODEL=
 DEEPSEEK_VISION_MODEL=
 OFFICER_JWT_SECRET=
-OFFICER_SEED_PASSWORD=nivaran_officer_dev_only
+OFFICER_SEED_PASSWORD=
 # Testing only: 1 makes the seed (re)set resolver, superadmin_readonly and a demo citizen.
 DEMO_ACCOUNTS_ENABLED=0
 # Explicit synthetic grievance IDs only. Public AI logs are empty by default.
@@ -138,7 +169,8 @@ NIVARAN_TELEMETRY_UNMASK_SYNTHETIC_IDS=
 # Must be 0 before real citizens file.
 NIVARAN_TELEMETRY_UNMASK_TEST_CASES=0
 DEMO_CITIZEN_EMAIL=citizen@example.test
-DEMO_CITIZEN_PASSWORD=NivaranTest123
+# Set your own; no password is shipped with the template.
+DEMO_CITIZEN_PASSWORD=
 NIVARAN_ALLOW_INMEMORY=1
 
 # --- Citizen auth (registered citizens: signup/login/reset) ---
@@ -206,3 +238,85 @@ TELEMETRY_RATE_LIMIT_PER_MIN=1000
 NIVARAN_USAGE_TELEMETRY=1
 NIVARAN_USAGE_PRICING_JSON='{}'
 USD_TO_INR=
+
+# --- Additional variables read by the code (values shown are the code defaults) ---
+# --- API, limits and sessions ---
+CORS_ALLOW_ORIGINS=*
+DRAFT_TTL_HOURS=24
+RECEIPT_TOKEN_TTL_DAYS=90
+JUNK_STRIKE_LIMIT=6
+JUNK_BLOCK_MINUTES=15
+OFFICER_EVENTS_POLL_SECONDS=5
+OFFICER_EVENTS_MAX_SECONDS=240
+NIVARAN_DB_PERSIST=
+NIVARAN_VAULT_DEV_KEY=
+NIVARAN_RELEASE_SHA=
+
+# --- Seed data and database ---
+SEED_DATA_DIR=
+SEED_DATA_SOURCE=
+SEED_DATABASE_URL=
+CATALOG_DATABASE_URL=
+RDS_DATABASE_URL=
+RESOLVING_OFFICER_SEED_PASSWORD=
+
+# --- AI, embeddings and matching ---
+AI_LANE_CONFIDENCE_FLOOR=0.70
+AI_LANE_TIMEOUT_SECONDS=8
+EMBEDDING_DIM=1536
+GEMINI_EMBED_MODEL=gemini-embedding-001
+EMBEDDING_MAX_RETRIES=5
+EMBEDDING_TIMEOUT_SECONDS=8
+EMBEDDING_RETRY_BASE_SECONDS=0.4
+GEMINI_API_KEY_2=
+CLUSTER_SIMILARITY_THRESHOLD=0.86
+CLUSTER_WINDOW_HOURS=72
+RAG_TOP_K=5
+RESOLUTION_AGENT_LLM=1
+RESOLUTION_BATCH_LIMIT=100
+DEMO_RESOLUTION_ENABLED=0
+NIVARAN_NOTICE_TIMEOUT_S=90
+DEEPGRAM_ENABLED=
+LANGFUSE_HOST=
+
+# --- Telemetry visibility (leave blank with real citizen data) ---
+NIVARAN_TELEMETRY_PUBLIC_TRACES=
+NIVARAN_TELEMETRY_PUBLIC_LANDMARKS=
+NIVARAN_EVALUATOR_ALL_TEST_CASES=0
+
+# --- Workers and storage ---
+OUTBOX_POLL_SECONDS=2
+ROUTING_POLL_SECONDS=2
+SLA_POLL_SECONDS=30
+REEMBED_POLL_SECONDS=3
+WORKER_SQS_MAX_MESSAGES=10
+WORKER_SQS_WAIT_SECONDS=20
+WORKER_SQS_VISIBILITY=60
+MEDIA_BUCKET=
+
+# --- Email intake agent ---
+EMAIL_ADDRESS=
+EMAIL_APP_PASSWORD=
+EMAIL_INTAKE_ADDRESS=
+EMAIL_IMAP_HOST=imap.gmail.com
+EMAIL_SMTP_HOST=smtp.gmail.com
+EMAIL_POLL_SECONDS=20
+EMAIL_STATE_FILE=
+
+# --- Telegram bot, Vapi voice and MCP ---
+TELEGRAM_BOT_TOKEN=
+NIVARAN_API_BASE=http://localhost:8000
+NIVARAN_API_FALLBACK=
+VAPI_BIND_HOST=
+VAPI_STUB_ONLY=
+MCP_TRUST_PROXY_HEADERS=0
+
+# --- Web, admin and Flutter builds ---
+VITE_API_BASE=http://localhost:8000
+VITE_PUBLIC_LOGS_URL=
+VITE_INCIDENT_DESKS=false
+VITE_AUTO_LOGIN=false
+VITE_OFFICER_EPHEMERAL_SESSION=false
+NIVARAN_LOCAL_API=
+API_BASE_URL=
+```

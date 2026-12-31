@@ -9,3 +9,11 @@ sqlalchemy
 langgraph
 python-dotenv
 pytest
+redis
+boto3
+websockets
+langgraph-checkpoint-postgres
+python-multipart
+pillow
+google-auth
+requests
