@@ -1,8 +1,7 @@
 # Nivaran AI — Deep-Dive Technical Analysis, 7 Extensions, Security, Costing & Scaling
 
 > **Team:** Syntax Squad · **Event:** HackFusion 4.0 · **District Scenario:** Nanded, Maharashtra
-> **Source Repository:** [`chaitanykakde/Nivaran-AI`](https://github.com/chaitanykakde/Nivaran-AI) (`main` HEAD `8b7330a`, **171 commits**, Dec 23–31, 2026)
-> **Live Submission Repo:** [`vishal-bhutekar21/Syntax-Squad-Nivaran-AI`](https://github.com/vishal-bhutekar21/Syntax-Squad-Nivaran-AI)
+> **Submission Repository:** [`vishal-bhutekar21/Syntax-Squad-Nivaran-AI`](https://github.com/vishal-bhutekar21/Syntax-Squad-Nivaran-AI)
 
 ---
 

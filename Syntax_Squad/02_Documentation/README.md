@@ -10,9 +10,8 @@ File and track civic complaints in **Marathi, Hindi, or English** by web chat, v
 ![Team Syntax Squad](https://img.shields.io/badge/Team-Syntax%20Squad-217253?style=for-the-badge)
 ![Live on AWS](https://img.shields.io/badge/Status-Live%20on%20AWS-success?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Hindi%20%7C%20Marathi-orange?style=for-the-badge)
-![Commits](https://img.shields.io/badge/Commits-171-6f42c1?style=for-the-badge)
 
-[**Live Citizen Portal**](https://dq8boqvd8dkmu.cloudfront.net/) · [**Officer Console**](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [**Public Workflow Graph**](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [**Public AI Logs**](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [**Backend Health**](https://dq8boqvd8dkmu.cloudfront.net/api/health)
+[**Full Visual Guide**](Syntax_Squad/02_Documentation/FULL_SYSTEM_GUIDE.md) · [**Live Citizen Portal**](https://dq8boqvd8dkmu.cloudfront.net/) · [**Officer Console**](https://d397u3xd8kh7nq.cloudfront.net/accounts) · [**Public Workflow Graph**](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry) · [**Public AI Logs**](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [**Backend Health**](https://dq8boqvd8dkmu.cloudfront.net/api/health)
 
 </div>
 
@@ -272,8 +271,10 @@ Syntax_Squad/
 │   └── Other_Files/            # Terraform/Docker infra, scripts, CI workflows, .env.example
 ├── 02_Documentation/
 │   ├── README.md               # Copy of this submission README
-│   ├── COMMIT_HISTORY.md       # Complete chronological log of all 171 commits
-│   ├── ORIGINAL_MAIN_README.md # Original development repository README
+│   ├── FULL_SYSTEM_GUIDE.md    # Clickable end-to-end visual guide (theory + flows + screenshots)
+│   ├── EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md  # Deep-dive analysis of all 7 extensions, security, costing & scaling
+│   ├── Project_Overview.pdf    # Print-ready project overview
+│   ├── Architecture_Diagram.png # High-resolution 2x Retina system architecture diagram
 │   └── docs/                   # Architecture, workflow, API, security & AWS docs
 ├── 03_Demo/
 │   └── Screenshots/            # Citizen portal & judge dashboard previews
@@ -288,27 +289,13 @@ Syntax_Squad/
 
 ---
 
-## Project Evolution (171 Commits · Dec 23 – Dec 31, 2026)
+## Team Syntax Squad
 
-Source repository: [`chaitanykakde/Nivaran-AI`](https://github.com/chaitanykakde/Nivaran-AI) (`main` HEAD `8b7330a`, **171 commits** across 9 days). See the full line-by-line log in [`COMMIT_HISTORY.md`](Syntax_Squad/02_Documentation/COMMIT_HISTORY.md).
-
-| Contributor | Commits | Primary Areas |
-| :--- | ---: | :--- |
-| **vishal-bhutekar21** | 102 | Backend APIs, LangGraph intake, SQS workers, RAG, EC2/SSM CI/CD, Vapi voice adapter, citizen landing rebuild |
-| **Chaitany Kakde** | 55 | Monorepo scaffold, RDS/seed data, policy engine (V1–V4), officer workflows, telemetry costing, draft recovery, notice audits |
-| **Karan Bankar** | 14 | Flutter mobile app scaffold and client integration |
-
-| Date | Key Milestones |
+| Member | Primary Contributions |
 | :--- | :--- |
-| **Dec 23** | Monorepo scaffold, AWS bootstrap, Flutter mobile scaffold, contracts/schema, live LangGraph intake agent, SQS workers, RDS Postgres |
-| **Dec 24** | EC2 Docker + Terraform + keyless GitHub Actions SSM CI/CD, RAG embedding backfill, API integration guide, CORS |
-| **Dec 25** | WhatsApp webhook service, CloudFront routes, full enrichment/routing/officer runtime, redesigned citizen & officer portals |
-| **Dec 26** | Sensitive-case intake hardening, grievance resolution layer, citizen auth, S3 lifecycle automation |
-| **Dec 27** | Nanded citizen landing page, draft editing UX, Phase 2 feature merge, visual README |
-| **Dec 28** | Website voice replies & photo action fixes, officer portal and department notice workflow |
-| **Dec 29** | **Vapi voice adapter** (CloudFront private origin, `webCall` + inbound phone, natural Hindi/Marathi/English confirmation, auto-skip optional photos), planner reliability |
-| **Dec 30** | Version-aware policy snapshots (**V1–V4**), shared evaluator, escalation timers, durable recovery, telemetry graph & costing redesign, landing page rebuild |
-| **Dec 31** | Citizen draft reminders & reconnect recovery (`feadce3`), department notice publishing/withdrawal, audited Electricity notices, Addressal planning retry, portal pagination |
+| **Vishal Bhutekar** | Backend APIs, LangGraph intake, SQS workers, RAG, EC2/SSM CI/CD, Vapi voice adapter, citizen landing rebuild |
+| **Chaitany Kakde** | Monorepo scaffold, RDS/seed data, policy engine (V1–V4), officer workflows, telemetry costing, draft recovery, notice audits |
+| **Karan Bankar** | Flutter mobile app (iOS & Android) scaffold and client integration |
 
 ---
 
