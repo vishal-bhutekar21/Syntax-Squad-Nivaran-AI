@@ -55,6 +55,19 @@ flowchart LR
 7. **Silent Citizens, Connectivity & Escalations (Ext 05 & Ext 07):** Saved account drafts + idempotent offline retry queue (`submissionQueue.ts`) ensure one retry produces one `GRV-` ID. Silence never closes a case. Citizen disputes reopen the exact same `GRV-` ID and step up the deduplicated ladder: `DUTY → SUPERVISOR → SENIOR → INTERVENTION_REQUIRED` (84 mappings across 28 departments).
 8. **Observability, Audit & Costing:** Five-field `AI_SYSTEM` audit records, Langfuse traces, live 10-node workflow graph, and append-only USD/INR costing (`usage_pricing.py`, Fed H.10 reference FX `1 USD = ₹92.84`).
 
+### All 7 Mandatory Extensions — Live Proof Summary
+| # | Extension | Tests | Live Proof |
+| --- | :--- | :---: | :--- |
+| **01** | **Live Policy & Schema Changes (V1–V4)** | ✅ 115 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Policy UI](https://d397u3xd8kh7nq.cloudfront.net/addressal/policies) · [📸](../03_Demo/Screenshots/annotated/14_addressal_policies.png) |
+| **02** | **Adversarial Inputs & Prompt Injection** | ✅ 15 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [AI Audit](https://d397u3xd8kh7nq.cloudfront.net/public/ai-logs) · [📸](../03_Demo/Screenshots/annotated/tc_ai_audit_5field.png) |
+| **03** | **Department Dependencies & Hand-Off Loops** | ✅ 89 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [GRV-136](https://d397u3xd8kh7nq.cloudfront.net/grievances/GRV-2026-000136) · [📸](../03_Demo/Screenshots/annotated/19_grievance_detail_GRV_136.png) |
+| **04** | **Field Verification & Anti-Spoofing** | ✅ 14 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Work Orders](https://d397u3xd8kh7nq.cloudfront.net/resolver/work-orders) · [📸](../03_Demo/Screenshots/annotated/15_duty_work_orders.png) |
+| **05** | **Silent Citizens & Poor Connectivity** | ✅ API live | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [/api/health](https://dq8boqvd8dkmu.cloudfront.net/api/health) · [📸](../03_Demo/Screenshots/annotated/tc_live_health_api.png) |
+| **06** | **Recurring Hotspots & Root Causes** | ✅ 24 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Hotspots](https://d397u3xd8kh7nq.cloudfront.net/addressal/hotspots) · [📸](../03_Demo/Screenshots/annotated/13_addressal_hotspots.png) |
+| **07** | **Reopening & Escalating Missed Deadlines** | ✅ 7 passed | [E2E Report](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md) · [Replay GRV-133](https://d397u3xd8kh7nq.cloudfront.net/public/telemetry/GRV-2026-000133) · [📸](../03_Demo/Screenshots/annotated/tc_live_replay_GRV_133.png) |
+
+**Total: 264 passed, 66 skipped (integration-only, need live Supabase/Redis), 0 failed** — full details in [`E2E_LIVE_PROOF_REPORT.md`](../04_Test_Cases/E2E_LIVE_PROOF_REPORT.md).
+
 ---
 
 ## 4. Visual Screenshot Walkthrough (Annotated)
