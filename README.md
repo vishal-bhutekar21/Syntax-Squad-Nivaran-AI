@@ -320,8 +320,8 @@ Syntax_Squad/
 ├── 03_Demo/
 │   └── Screenshots/            # Citizen portal & judge dashboard previews
 ├── 04_Test_Cases/
-│   └── Sample_Test_Data/       # Ready for test case PDF & sample datasets
-├── 05_Presentation/            # Ready for Project_Presentation.pptx
+│   ├── Test_Cases.pdf          # Comprehensive verification matrix
+│   └── Sample_Test_Data/       # Official mock CSV datasets & test data
 └── 06_Setup_Instructions/
     ├── Installation_Guide.md
     ├── Requirements.txt

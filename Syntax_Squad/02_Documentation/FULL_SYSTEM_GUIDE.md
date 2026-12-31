@@ -89,5 +89,4 @@ flowchart LR
 - [Complete 7-Extension Technical Analysis, Security, Costing & Scaling](EXTENSIVE_ANALYSIS_AND_EXTENSIONS.md)
 - [Project Overview PDF](Project_Overview.pdf)
 - [Test Cases PDF](../04_Test_Cases/Test_Cases.pdf) · [Sample Test Data](../04_Test_Cases/Sample_Test_Data/)
-- [Presentation Deck (`Project_Presentation.pptx`)](../05_Presentation/Project_Presentation.pptx)
 - [Installation Guide](../06_Setup_Instructions/Installation_Guide.md) · [Environment Configuration](../06_Setup_Instructions/Environment_Configuration.md)
